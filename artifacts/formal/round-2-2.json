@@ -1,0 +1,1972 @@
+{
+  "method": "Random",
+  "round": 2,
+  "seed": 433,
+  "cases_per_version": 50,
+  "versions": [
+    "base",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8"
+  ],
+  "explorations": 450,
+  "diagnostic_executions": 34,
+  "local_preparation_seconds": 0.00023779999901307747,
+  "explore_seconds": 2.1119718000027206,
+  "diagnostic_seconds": 0.15619900000092457,
+  "normal_mismatches": 0,
+  "execution_errors": 0,
+  "confirmed": [
+    "M3",
+    "M4",
+    "M5",
+    "M6"
+  ],
+  "coverage": {
+    "covered": 16,
+    "total": 16,
+    "missing": [],
+    "file": "coverage-2-2.json"
+  },
+  "raw": "round-2-2.json",
+  "cases": [
+    [
+      [
+        "checkout",
+        false
+      ],
+      [
+        "set",
+        "penny",
+        ""
+      ]
+    ],
+    [
+      [
+        "remove",
+        "case"
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "remove",
+        "kit"
+      ]
+    ],
+    [
+      [
+        "remove",
+        "kit"
+      ],
+      [
+        "set",
+        "pro",
+        0
+      ]
+    ],
+    [
+      [
+        "set",
+        "cable",
+        12
+      ]
+    ],
+    [
+      [
+        "checkout",
+        true
+      ]
+    ],
+    [
+      [
+        "set",
+        "kit",
+        8
+      ],
+      [
+        "set",
+        "pro",
+        "2.5"
+      ]
+    ],
+    [
+      [
+        "checkout",
+        true
+      ],
+      [
+        "remove",
+        "kit"
+      ],
+      [
+        "set",
+        "pro",
+        10
+      ],
+      [
+        "checkout",
+        true
+      ]
+    ],
+    [
+      [
+        "checkout",
+        true
+      ],
+      [
+        "remove",
+        "case"
+      ],
+      [
+        "remove",
+        "case"
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "remove",
+        "pro"
+      ]
+    ],
+    [
+      [
+        "set",
+        "stand",
+        "2"
+      ],
+      [
+        "remove",
+        "kit"
+      ]
+    ],
+    [
+      [
+        "set",
+        "cable",
+        "2.5"
+      ],
+      [
+        "remove",
+        "penny"
+      ],
+      [
+        "remove",
+        "kit"
+      ]
+    ],
+    [
+      [
+        "remove",
+        "hub"
+      ],
+      [
+        "set",
+        "pro",
+        6
+      ],
+      [
+        "remove",
+        "cable"
+      ]
+    ],
+    [
+      [
+        "set",
+        "case",
+        0
+      ],
+      [
+        "checkout",
+        false
+      ],
+      [
+        "set",
+        "case",
+        0
+      ],
+      [
+        "remove",
+        "penny"
+      ]
+    ],
+    [
+      [
+        "set",
+        "case",
+        12
+      ],
+      [
+        "checkout",
+        false
+      ],
+      [
+        "set",
+        "hub",
+        2
+      ]
+    ],
+    [
+      [
+        "remove",
+        "stand"
+      ],
+      [
+        "remove",
+        "stand"
+      ]
+    ],
+    [
+      [
+        "remove",
+        "hub"
+      ]
+    ],
+    [
+      [
+        "checkout",
+        true
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "set",
+        "hub",
+        6
+      ]
+    ],
+    [
+      [
+        "remove",
+        "case"
+      ],
+      [
+        "remove",
+        "cable"
+      ],
+      [
+        "remove",
+        "penny"
+      ],
+      [
+        "set",
+        "pro",
+        8
+      ]
+    ],
+    [
+      [
+        "set",
+        "hub",
+        9
+      ],
+      [
+        "checkout",
+        false
+      ]
+    ],
+    [
+      [
+        "checkout",
+        true
+      ],
+      [
+        "set",
+        "stand",
+        4
+      ],
+      [
+        "remove",
+        "cable"
+      ],
+      [
+        "set",
+        "pro",
+        9
+      ]
+    ],
+    [
+      [
+        "checkout",
+        false
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "remove",
+        "hub"
+      ],
+      [
+        "set",
+        "hub",
+        9
+      ]
+    ],
+    [
+      [
+        "remove",
+        "pro"
+      ],
+      [
+        "set",
+        "penny",
+        5
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "checkout",
+        false
+      ],
+      [
+        "checkout",
+        true
+      ]
+    ],
+    [
+      [
+        "remove",
+        "cable"
+      ],
+      [
+        "set",
+        "stand",
+        6
+      ]
+    ],
+    [
+      [
+        "set",
+        "cable",
+        2
+      ],
+      [
+        "remove",
+        "penny"
+      ],
+      [
+        "remove",
+        "pro"
+      ],
+      [
+        "set",
+        "stand",
+        9
+      ]
+    ],
+    [
+      [
+        "set",
+        "stand",
+        5
+      ],
+      [
+        "remove",
+        "kit"
+      ]
+    ],
+    [
+      [
+        "remove",
+        "pro"
+      ]
+    ],
+    [
+      [
+        "set",
+        "stand",
+        2
+      ],
+      [
+        "remove",
+        "kit"
+      ],
+      [
+        "set",
+        "stand",
+        2
+      ],
+      [
+        "remove",
+        "penny"
+      ],
+      [
+        "remove",
+        "penny"
+      ]
+    ],
+    [
+      [
+        "checkout",
+        false
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "remove",
+        "stand"
+      ]
+    ],
+    [
+      [
+        "checkout",
+        false
+      ],
+      [
+        "remove",
+        "case"
+      ],
+      [
+        "set",
+        "penny",
+        4
+      ]
+    ],
+    [
+      [
+        "set",
+        "cable",
+        9
+      ],
+      [
+        "checkout",
+        false
+      ],
+      [
+        "remove",
+        "penny"
+      ]
+    ],
+    [
+      [
+        "checkout",
+        true
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "remove",
+        "cable"
+      ],
+      [
+        "remove",
+        "penny"
+      ]
+    ],
+    [
+      [
+        "set",
+        "pro",
+        11
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "remove",
+        "penny"
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "set",
+        "case",
+        11
+      ]
+    ],
+    [
+      [
+        "set",
+        "pro",
+        ""
+      ],
+      [
+        "remove",
+        "kit"
+      ],
+      [
+        "checkout",
+        false
+      ],
+      [
+        "remove",
+        "kit"
+      ],
+      [
+        "remove",
+        "pro"
+      ]
+    ],
+    [
+      [
+        "remove",
+        "kit"
+      ],
+      [
+        "checkout",
+        false
+      ]
+    ],
+    [
+      [
+        "checkout",
+        true
+      ],
+      [
+        "set",
+        "hub",
+        0
+      ],
+      [
+        "set",
+        "case",
+        "2"
+      ],
+      [
+        "set",
+        "kit",
+        11
+      ],
+      [
+        "set",
+        "pro",
+        -1
+      ]
+    ],
+    [
+      [
+        "checkout",
+        false
+      ],
+      [
+        "set",
+        "stand",
+        6
+      ]
+    ],
+    [
+      [
+        "set",
+        "penny",
+        4
+      ],
+      [
+        "remove",
+        "kit"
+      ],
+      [
+        "remove",
+        "kit"
+      ],
+      [
+        "checkout",
+        false
+      ]
+    ],
+    [
+      [
+        "set",
+        "hub",
+        -1
+      ],
+      [
+        "set",
+        "penny",
+        9
+      ],
+      [
+        "checkout",
+        false
+      ],
+      [
+        "remove",
+        "hub"
+      ],
+      [
+        "remove",
+        "stand"
+      ]
+    ],
+    [
+      [
+        "remove",
+        "pro"
+      ],
+      [
+        "remove",
+        "pro"
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "set",
+        "pro",
+        ""
+      ],
+      [
+        "checkout",
+        true
+      ]
+    ],
+    [
+      [
+        "set",
+        "hub",
+        "x"
+      ]
+    ],
+    [
+      [
+        "checkout",
+        false
+      ],
+      [
+        "set",
+        "stand",
+        "x"
+      ]
+    ],
+    [
+      [
+        "set",
+        "cable",
+        10
+      ],
+      [
+        "set",
+        "kit",
+        11
+      ]
+    ],
+    [
+      [
+        "checkout",
+        true
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "set",
+        "hub",
+        11
+      ]
+    ],
+    [
+      [
+        "checkout",
+        true
+      ],
+      [
+        "remove",
+        "pro"
+      ],
+      [
+        "checkout",
+        true
+      ]
+    ],
+    [
+      [
+        "set",
+        "hub",
+        2
+      ]
+    ],
+    [
+      [
+        "checkout",
+        true
+      ],
+      [
+        "set",
+        "penny",
+        "x"
+      ]
+    ],
+    [
+      [
+        "set",
+        "stand",
+        "x"
+      ],
+      [
+        "remove",
+        "kit"
+      ],
+      [
+        "checkout",
+        true
+      ]
+    ],
+    [
+      [
+        "remove",
+        "kit"
+      ]
+    ],
+    [
+      [
+        "set",
+        "hub",
+        -1
+      ],
+      [
+        "set",
+        "penny",
+        12
+      ],
+      [
+        "remove",
+        "penny"
+      ]
+    ],
+    [
+      [
+        "checkout",
+        false
+      ],
+      [
+        "remove",
+        "stand"
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "checkout",
+        false
+      ]
+    ],
+    [
+      [
+        "set",
+        "cable",
+        "x"
+      ],
+      [
+        "checkout",
+        false
+      ],
+      [
+        "set",
+        "pro",
+        3
+      ],
+      [
+        "remove",
+        "cable"
+      ],
+      [
+        "checkout",
+        true
+      ]
+    ]
+  ],
+  "differences": {
+    "base": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "M1": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "M2": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "M3": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "total": {
+            "expected": 900,
+            "actual": 1000
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 0
+          }
+        }
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "mismatch",
+        "step": 1,
+        "fields": {
+          "total": {
+            "expected": 900,
+            "actual": 1000
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 0
+          }
+        }
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "M4": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "mismatch",
+        "step": 1,
+        "fields": {
+          "total": {
+            "expected": 7900,
+            "actual": 7200
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 800
+          }
+        }
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "total": {
+            "expected": 2900,
+            "actual": 2700
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 300
+          }
+        }
+      },
+      null,
+      {
+        "kind": "mismatch",
+        "step": 1,
+        "fields": {
+          "total": {
+            "expected": 4400,
+            "actual": 4050
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 450
+          }
+        }
+      },
+      null,
+      {
+        "kind": "mismatch",
+        "step": 4,
+        "fields": {
+          "total": {
+            "expected": 4400,
+            "actual": 4050
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 450
+          }
+        }
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "M5": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "mismatch",
+        "step": 2,
+        "fields": {
+          "stock": {
+            "expected": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 2
+            },
+            "actual": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 3,
+              "kit": 10,
+              "pro": 2
+            }
+          }
+        }
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "mismatch",
+        "step": 2,
+        "fields": {
+          "stock": {
+            "expected": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 2
+            },
+            "actual": {
+              "penny": 20,
+              "cable": 3,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 2
+            }
+          }
+        }
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "mismatch",
+        "step": 4,
+        "fields": {
+          "stock": {
+            "expected": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 2
+            },
+            "actual": {
+              "penny": 16,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 2
+            }
+          }
+        }
+      },
+      {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "stock": {
+            "expected": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 2
+            },
+            "actual": {
+              "penny": 11,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 2
+            }
+          }
+        }
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "M6": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "cart": {
+            "expected": {},
+            "actual": {
+              "penny": 5
+            }
+          },
+          "subtotal": {
+            "expected": 0,
+            "actual": 5
+          },
+          "total": {
+            "expected": 0,
+            "actual": 5
+          }
+        }
+      },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "M7": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "M8": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "witnesses": {
+    "M3": {
+      "case_id": 13,
+      "original": [
+        [
+          "set",
+          "case",
+          12
+        ],
+        [
+          "checkout",
+          false
+        ],
+        [
+          "set",
+          "hub",
+          2
+        ]
+      ],
+      "normal_replay": null,
+      "variant_replay": {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "total": {
+            "expected": 900,
+            "actual": 1000
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 0
+          }
+        }
+      },
+      "confirmed": true,
+      "attempts": [
+        {
+          "steps": [
+            [
+              "checkout",
+              false
+            ],
+            [
+              "set",
+              "hub",
+              2
+            ]
+          ],
+          "confirmed": true,
+          "normal_replay": null,
+          "variant_replay": {
+            "kind": "mismatch",
+            "step": 2,
+            "fields": {
+              "total": {
+                "expected": 900,
+                "actual": 1000
+              },
+              "discount": {
+                "expected": 100,
+                "actual": 0
+              }
+            }
+          }
+        },
+        {
+          "steps": [
+            [
+              "set",
+              "hub",
+              2
+            ]
+          ],
+          "confirmed": true,
+          "normal_replay": null,
+          "variant_replay": {
+            "kind": "mismatch",
+            "step": 1,
+            "fields": {
+              "total": {
+                "expected": 900,
+                "actual": 1000
+              },
+              "discount": {
+                "expected": 100,
+                "actual": 0
+              }
+            }
+          }
+        }
+      ],
+      "minimized": [
+        [
+          "set",
+          "hub",
+          2
+        ]
+      ]
+    },
+    "M4": {
+      "case_id": 6,
+      "original": [
+        [
+          "set",
+          "kit",
+          8
+        ],
+        [
+          "set",
+          "pro",
+          "2.5"
+        ]
+      ],
+      "normal_replay": null,
+      "variant_replay": {
+        "kind": "mismatch",
+        "step": 1,
+        "fields": {
+          "total": {
+            "expected": 7900,
+            "actual": 7200
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 800
+          }
+        }
+      },
+      "confirmed": true,
+      "attempts": [
+        {
+          "steps": [
+            [
+              "set",
+              "pro",
+              "2.5"
+            ]
+          ],
+          "confirmed": false,
+          "normal_replay": null,
+          "variant_replay": null
+        },
+        {
+          "steps": [
+            [
+              "set",
+              "kit",
+              8
+            ]
+          ],
+          "confirmed": true,
+          "normal_replay": null,
+          "variant_replay": {
+            "kind": "mismatch",
+            "step": 1,
+            "fields": {
+              "total": {
+                "expected": 7900,
+                "actual": 7200
+              },
+              "discount": {
+                "expected": 100,
+                "actual": 800
+              }
+            }
+          }
+        }
+      ],
+      "minimized": [
+        [
+          "set",
+          "kit",
+          8
+        ]
+      ]
+    },
+    "M5": {
+      "case_id": 18,
+      "original": [
+        [
+          "set",
+          "hub",
+          9
+        ],
+        [
+          "checkout",
+          false
+        ]
+      ],
+      "normal_replay": null,
+      "variant_replay": {
+        "kind": "mismatch",
+        "step": 2,
+        "fields": {
+          "stock": {
+            "expected": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 2
+            },
+            "actual": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 3,
+              "kit": 10,
+              "pro": 2
+            }
+          }
+        }
+      },
+      "confirmed": true,
+      "attempts": [
+        {
+          "steps": [
+            [
+              "checkout",
+              false
+            ]
+          ],
+          "confirmed": false,
+          "normal_replay": null,
+          "variant_replay": null
+        },
+        {
+          "steps": [
+            [
+              "set",
+              "hub",
+              9
+            ]
+          ],
+          "confirmed": false,
+          "normal_replay": null,
+          "variant_replay": null
+        }
+      ],
+      "minimized": [
+        [
+          "set",
+          "hub",
+          9
+        ],
+        [
+          "checkout",
+          false
+        ]
+      ]
+    },
+    "M6": {
+      "case_id": 21,
+      "original": [
+        [
+          "remove",
+          "pro"
+        ],
+        [
+          "set",
+          "penny",
+          5
+        ],
+        [
+          "checkout",
+          true
+        ],
+        [
+          "checkout",
+          false
+        ],
+        [
+          "checkout",
+          true
+        ]
+      ],
+      "normal_replay": null,
+      "variant_replay": {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "cart": {
+            "expected": {},
+            "actual": {
+              "penny": 5
+            }
+          },
+          "subtotal": {
+            "expected": 0,
+            "actual": 5
+          },
+          "total": {
+            "expected": 0,
+            "actual": 5
+          }
+        }
+      },
+      "confirmed": true,
+      "attempts": [
+        {
+          "steps": [
+            [
+              "set",
+              "penny",
+              5
+            ],
+            [
+              "checkout",
+              true
+            ],
+            [
+              "checkout",
+              false
+            ],
+            [
+              "checkout",
+              true
+            ]
+          ],
+          "confirmed": true,
+          "normal_replay": null,
+          "variant_replay": {
+            "kind": "mismatch",
+            "step": 2,
+            "fields": {
+              "cart": {
+                "expected": {},
+                "actual": {
+                  "penny": 5
+                }
+              },
+              "subtotal": {
+                "expected": 0,
+                "actual": 5
+              },
+              "total": {
+                "expected": 0,
+                "actual": 5
+              }
+            }
+          }
+        },
+        {
+          "steps": [
+            [
+              "checkout",
+              true
+            ],
+            [
+              "checkout",
+              false
+            ],
+            [
+              "checkout",
+              true
+            ]
+          ],
+          "confirmed": false,
+          "normal_replay": null,
+          "variant_replay": null
+        },
+        {
+          "steps": [
+            [
+              "set",
+              "penny",
+              5
+            ],
+            [
+              "checkout",
+              false
+            ],
+            [
+              "checkout",
+              true
+            ]
+          ],
+          "confirmed": true,
+          "normal_replay": null,
+          "variant_replay": {
+            "kind": "mismatch",
+            "step": 3,
+            "fields": {
+              "cart": {
+                "expected": {},
+                "actual": {
+                  "penny": 5
+                }
+              },
+              "subtotal": {
+                "expected": 0,
+                "actual": 5
+              },
+              "total": {
+                "expected": 0,
+                "actual": 5
+              }
+            }
+          }
+        },
+        {
+          "steps": [
+            [
+              "checkout",
+              false
+            ],
+            [
+              "checkout",
+              true
+            ]
+          ],
+          "confirmed": false,
+          "normal_replay": null,
+          "variant_replay": null
+        },
+        {
+          "steps": [
+            [
+              "set",
+              "penny",
+              5
+            ],
+            [
+              "checkout",
+              true
+            ]
+          ],
+          "confirmed": true,
+          "normal_replay": null,
+          "variant_replay": {
+            "kind": "mismatch",
+            "step": 2,
+            "fields": {
+              "cart": {
+                "expected": {},
+                "actual": {
+                  "penny": 5
+                }
+              },
+              "subtotal": {
+                "expected": 0,
+                "actual": 5
+              },
+              "total": {
+                "expected": 0,
+                "actual": 5
+              }
+            }
+          }
+        },
+        {
+          "steps": [
+            [
+              "checkout",
+              true
+            ]
+          ],
+          "confirmed": false,
+          "normal_replay": null,
+          "variant_replay": null
+        },
+        {
+          "steps": [
+            [
+              "set",
+              "penny",
+              5
+            ]
+          ],
+          "confirmed": false,
+          "normal_replay": null,
+          "variant_replay": null
+        }
+      ],
+      "minimized": [
+        [
+          "set",
+          "penny",
+          5
+        ],
+        [
+          "checkout",
+          true
+        ]
+      ]
+    }
+  },
+  "variant_seconds": {
+    "M1": 0.22510890000012296,
+    "M2": 0.2529768000003969,
+    "M3": 0.2504996999996365,
+    "M4": 0.22420030000102997,
+    "M5": 0.22861940000075265,
+    "M6": 0.22214340000027732,
+    "M7": 0.21648480000112613,
+    "M8": 0.22261479999906442
+  },
+  "first_candidate_failure_seconds": {
+    "M3": 0.06380539999918255,
+    "M4": 0.0266992000015307,
+    "M5": 0.08397540000078152,
+    "M6": 0.09025060000021767
+  }
+}

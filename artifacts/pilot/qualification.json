@@ -1,0 +1,42 @@
+{
+  "pilot": {
+    "category": "先導",
+    "description": "數量 10 被錯誤拒絕",
+    "steps": [
+      [
+        "set",
+        "hub",
+        10
+      ]
+    ],
+    "normal": null,
+    "fault": {
+      "kind": "mismatch",
+      "step": 1,
+      "fields": {
+        "status": {
+          "expected": "ok",
+          "actual": "invalid_quantity"
+        },
+        "cart": {
+          "expected": {
+            "hub": 10
+          },
+          "actual": {}
+        },
+        "subtotal": {
+          "expected": 5000,
+          "actual": 0
+        },
+        "total": {
+          "expected": 4900,
+          "actual": 0
+        },
+        "discount": {
+          "expected": 100,
+          "actual": 0
+        }
+      }
+    }
+  }
+}

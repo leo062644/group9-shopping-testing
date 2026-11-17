@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>購物車測試</title>
+<style>
+:root{color-scheme:light;font:16px system-ui;color:#1a2933;background:#f5f7f5}
+body{margin:0}main{max-width:920px;margin:auto;padding:36px 24px}h1,h2{margin:.55em 0}
+section{background:white;padding:20px 24px;border:1px solid #c9d8d2;margin:16px 0}
+label{display:block;margin:12px 0 6px}input,select,button,textarea{font:inherit}
+input,select,textarea{border:1px solid #648074;padding:8px;border-radius:3px}
+textarea{box-sizing:border-box;width:100%;min-height:85px;font:14px monospace}
+button{cursor:pointer;border:1px solid #275b49;border-radius:3px;padding:8px 14px;background:#edf5ef;color:#16372c;margin:8px 6px 0 0}
+button[type=submit]{background:#275b49;color:white}pre{overflow:auto;white-space:pre-wrap}li{margin:4px 0}
+</style>
+<main>
+  <h1>購物車測試</h1>
+  <p>選擇商品、設定數量並模擬結帳。小計滿 NT$1,000 折 NT$100。</p>
+  <section aria-labelledby="catalog-title">
+    <h2 id="catalog-title">商品與購物車</h2>
+    <label for="sku">商品</label><select id="sku"></select>
+    <label for="quantity">數量</label><input id="quantity" value="1">
+    <div><button id="update">更新數量</button><button id="remove">移除商品</button>
+    <button id="purchase">結帳成功</button><button id="decline">模擬付款失敗</button><button id="reset">重設</button></div>
+    <p id="summary" role="status">購物車為空</p>
+    <ul id="items"></ul>
+  </section>
+  <section aria-labelledby="replay-title">
+    <h2 id="replay-title">案例重播</h2>
+    <form id="scenario">
+      <label for="variant">版本</label><select id="variant"><option value="base">正常版</option></select>
+      <label for="steps">操作序列 JSON</label><textarea id="steps">[["set","kit",1],["remove","kit"]]</textarea>
+      <button type="submit">執行案例</button>
+    </form>
+    <pre id="output" aria-live="polite"></pre>
+  </section>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const scenario = byId("scenario"), variant = byId("variant"), steps = byId("steps");
+for (const id of ["M1","M2","M3","M4","M5","M6","M7","M8","pilot"])
+  variant.add(new Option(id, id));
+let catalog = {}, shopping = [];
+fetch("/catalog").then(r => r.json()).then(value => {
+  catalog = value;
+  for (const [sku, [price, stock]] of Object.entries(catalog))
+    byId("sku").add(new Option(sku + "  NT$" + price + "  庫存 " + stock, sku));
+}).catch(() => { byId("summary").textContent = "商品載入失敗"; });
+
+async function run(variant, steps) {
+  const response = await fetch("/case", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({variant, steps})
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Scenario failed");
+  return data;
+}
+
+async function preview(step) {
+  if (shopping.length === 5) {
+    byId("summary").textContent = "此案例已有五步。請重設後繼續。";
+    return;
+  }
+  try {
+    const next = [...shopping, step];
+    const result = (await run("base", next)).at(-1);
+    shopping = next;
+    byId("summary").textContent = result.status + "　小計 " + result.subtotal +
+      "　折扣 " + result.discount + "　應付 " + result.total;
+    byId("items").replaceChildren(...Object.entries(result.cart).map(([sku, qty]) => {
+      const item = document.createElement("li");
+      item.textContent = sku + " × " + qty;
+      return item;
+    }));
+  } catch (error) {
+    byId("summary").textContent = String(error);
+  }
+}
+byId("update").onclick = () => preview(["set", byId("sku").value, byId("quantity").value]);
+byId("remove").onclick = () => preview(["remove", byId("sku").value]);
+byId("purchase").onclick = () => preview(["checkout", true]);
+byId("decline").onclick = () => preview(["checkout", false]);
+byId("reset").onclick = () => {
+  shopping = [];
+  byId("items").replaceChildren();
+  byId("summary").textContent = "購物車為空";
+};
+scenario.addEventListener("submit", async event => {
+  event.preventDefault();
+  byId("output").textContent = "";
+  try {
+    byId("output").textContent = JSON.stringify(await run(variant.value, JSON.parse(steps.value)));
+  } catch (error) {
+    byId("output").textContent = JSON.stringify({error: String(error)});
+  } finally {
+    scenario.dispatchEvent(new Event("scenario-complete"));
+  }
+});
+</script>
+</html>

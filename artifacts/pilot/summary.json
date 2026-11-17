@@ -1,0 +1,301 @@
+{
+  "mode": "pilot",
+  "completed_utc": "2026-11-16T17:18:50.619118+00:00",
+  "python": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "browser": "157.0.4341.60",
+  "packages": {
+    "playwright": "1.58.0",
+    "pytest": "8.4.2",
+    "hypothesis": "6.151.9",
+    "coverage": "7.10.7"
+  },
+  "browser_channel": "msedge",
+  "budget": 50,
+  "mutants": [
+    "pilot"
+  ],
+  "source_sha256": {
+    "SPEC.md": "d894cd10c18f16c1f07a471dc2620cef5bf950e49b80f2455afb9b41272ea677",
+    "shop.py": "4b6217e05fecb71639e1538c775fc445cb103bb942323f251873d0f22c04a09e",
+    "oracle.py": "80a1567c56ae79c48a5775fd38db7617fbcadbbb5ed8aa4c13490d918bb08300",
+    "mutants.py": "306b9e54e5402f39e68d0f0940b9d7c892a26ab5f581ea61bc5964e995e84627",
+    "server.py": "0817b897c8678386609e76bc15fcd7272a8292f6f3d95ff3a6f1b3e8a9218343",
+    "web/index.html": "82fd463ed84a55b2aab20f8b0c42e34ab8b04a0565fc3d26fca55130effffd9a",
+    "cases/codex_batch.json": "deb22aea2947c7abff0fd357c55842f44d5c81abb18fd99731775e02bad435e8",
+    "strategies.py": "6dbe81d50fec87880b14a845bbbdb8937b94eefaac9abd5e26c0a2e395c5debd",
+    "experiment.py": "f646049fb0ba87fd5e52bf76a471138de4e222e9d5c7982536bfacb7637bab8e"
+  },
+  "rounds": [
+    {
+      "method": "BVA/ECP",
+      "round": 1,
+      "seed": null,
+      "cases_per_version": 50,
+      "versions": [
+        "base",
+        "pilot"
+      ],
+      "explorations": 100,
+      "diagnostic_executions": 2,
+      "local_preparation_seconds": 5.129999954078812e-05,
+      "explore_seconds": 0.5566404000001057,
+      "diagnostic_seconds": 0.008699800000613322,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "pilot"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-1-1.json"
+      },
+      "raw": "round-1-1.json"
+    },
+    {
+      "method": "BVA/ECP",
+      "round": 2,
+      "seed": null,
+      "cases_per_version": 50,
+      "versions": [
+        "base",
+        "pilot"
+      ],
+      "explorations": 100,
+      "diagnostic_executions": 2,
+      "local_preparation_seconds": 4.850000004807953e-05,
+      "explore_seconds": 0.47085359999982757,
+      "diagnostic_seconds": 0.0089812999995047,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "pilot"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-1-2.json"
+      },
+      "raw": "round-1-2.json"
+    },
+    {
+      "method": "BVA/ECP",
+      "round": 3,
+      "seed": null,
+      "cases_per_version": 50,
+      "versions": [
+        "base",
+        "pilot"
+      ],
+      "explorations": 100,
+      "diagnostic_executions": 2,
+      "local_preparation_seconds": 0.00011389999963284936,
+      "explore_seconds": 0.4795630999997229,
+      "diagnostic_seconds": 0.007984500000020489,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "pilot"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-1-3.json"
+      },
+      "raw": "round-1-3.json"
+    },
+    {
+      "method": "Random",
+      "round": 1,
+      "seed": 11,
+      "cases_per_version": 50,
+      "versions": [
+        "base",
+        "pilot"
+      ],
+      "explorations": 100,
+      "diagnostic_executions": 10,
+      "local_preparation_seconds": 0.0002305999987584073,
+      "explore_seconds": 0.5092344000004232,
+      "diagnostic_seconds": 0.045632900000782683,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "pilot"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-2-1.json"
+      },
+      "raw": "round-2-1.json"
+    },
+    {
+      "method": "Random",
+      "round": 2,
+      "seed": 23,
+      "cases_per_version": 50,
+      "versions": [
+        "base",
+        "pilot"
+      ],
+      "explorations": 100,
+      "diagnostic_executions": 8,
+      "local_preparation_seconds": 0.00033819999953266233,
+      "explore_seconds": 0.56344960000024,
+      "diagnostic_seconds": 0.03947829999924579,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "pilot"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-2-2.json"
+      },
+      "raw": "round-2-2.json"
+    },
+    {
+      "method": "Random",
+      "round": 3,
+      "seed": 47,
+      "cases_per_version": 50,
+      "versions": [
+        "base",
+        "pilot"
+      ],
+      "explorations": 100,
+      "diagnostic_executions": 0,
+      "local_preparation_seconds": 0.0003240000005462207,
+      "explore_seconds": 0.6017337000012049,
+      "diagnostic_seconds": 0.0,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-2-3.json"
+      },
+      "raw": "round-2-3.json"
+    },
+    {
+      "method": "PBT",
+      "round": 1,
+      "seed": 11,
+      "cases_per_version": 50,
+      "versions": [
+        "base",
+        "pilot"
+      ],
+      "explorations": 100,
+      "diagnostic_executions": 0,
+      "local_preparation_seconds": 0.9379922999996779,
+      "explore_seconds": 0.584067399999185,
+      "diagnostic_seconds": 0.0,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [],
+      "coverage": {
+        "covered": 14,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            55,
+            56
+          ]
+        ],
+        "file": "coverage-3-1.json"
+      },
+      "raw": "round-3-1.json"
+    },
+    {
+      "method": "PBT",
+      "round": 2,
+      "seed": 23,
+      "cases_per_version": 50,
+      "versions": [
+        "base",
+        "pilot"
+      ],
+      "explorations": 100,
+      "diagnostic_executions": 0,
+      "local_preparation_seconds": 0.0640081999990798,
+      "explore_seconds": 0.5731651999976748,
+      "diagnostic_seconds": 0.0,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [],
+      "coverage": {
+        "covered": 13,
+        "total": 16,
+        "missing": [
+          [
+            43,
+            -42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            55,
+            57
+          ]
+        ],
+        "file": "coverage-3-2.json"
+      },
+      "raw": "round-3-2.json"
+    },
+    {
+      "method": "PBT",
+      "round": 3,
+      "seed": 47,
+      "cases_per_version": 50,
+      "versions": [
+        "base",
+        "pilot"
+      ],
+      "explorations": 100,
+      "diagnostic_executions": 0,
+      "local_preparation_seconds": 0.059101900000314345,
+      "explore_seconds": 0.532986999998684,
+      "diagnostic_seconds": 0.0,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [],
+      "coverage": {
+        "covered": 13,
+        "total": 16,
+        "missing": [
+          [
+            43,
+            -42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            55,
+            57
+          ]
+        ],
+        "file": "coverage-3-3.json"
+      },
+      "raw": "round-3-3.json"
+    }
+  ]
+}

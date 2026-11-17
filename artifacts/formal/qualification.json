@@ -1,0 +1,283 @@
+{
+  "M1": {
+    "category": "邊界判斷",
+    "description": "錯誤拒絕數量下界 1",
+    "steps": [
+      [
+        "set",
+        "hub",
+        1
+      ]
+    ],
+    "normal": null,
+    "fault": {
+      "kind": "mismatch",
+      "step": 1,
+      "fields": {
+        "status": {
+          "expected": "ok",
+          "actual": "invalid_quantity"
+        },
+        "cart": {
+          "expected": {
+            "hub": 1
+          },
+          "actual": {}
+        },
+        "subtotal": {
+          "expected": 500,
+          "actual": 0
+        },
+        "total": {
+          "expected": 500,
+          "actual": 0
+        }
+      }
+    }
+  },
+  "M2": {
+    "category": "邊界判斷",
+    "description": "錯誤拒絕剛好等於庫存的數量",
+    "steps": [
+      [
+        "set",
+        "case",
+        5
+      ]
+    ],
+    "normal": null,
+    "fault": {
+      "kind": "mismatch",
+      "step": 1,
+      "fields": {
+        "status": {
+          "expected": "ok",
+          "actual": "insufficient_stock"
+        },
+        "cart": {
+          "expected": {
+            "case": 5
+          },
+          "actual": {}
+        },
+        "subtotal": {
+          "expected": 500,
+          "actual": 0
+        },
+        "total": {
+          "expected": 500,
+          "actual": 0
+        }
+      }
+    }
+  },
+  "M3": {
+    "category": "金額計算",
+    "description": "小計剛好 1000 元時未折抵",
+    "steps": [
+      [
+        "set",
+        "hub",
+        2
+      ]
+    ],
+    "normal": null,
+    "fault": {
+      "kind": "mismatch",
+      "step": 1,
+      "fields": {
+        "total": {
+          "expected": 900,
+          "actual": 1000
+        },
+        "discount": {
+          "expected": 100,
+          "actual": 0
+        }
+      }
+    }
+  },
+  "M4": {
+    "category": "金額計算",
+    "description": "滿額時錯用九折規則",
+    "steps": [
+      [
+        "set",
+        "kit",
+        2
+      ]
+    ],
+    "normal": null,
+    "fault": {
+      "kind": "mismatch",
+      "step": 1,
+      "fields": {
+        "total": {
+          "expected": 1900,
+          "actual": 1800
+        },
+        "discount": {
+          "expected": 100,
+          "actual": 200
+        }
+      }
+    }
+  },
+  "M5": {
+    "category": "狀態更新",
+    "description": "付款失敗仍扣庫存",
+    "steps": [
+      [
+        "set",
+        "hub",
+        2
+      ],
+      [
+        "checkout",
+        false
+      ]
+    ],
+    "normal": null,
+    "fault": {
+      "kind": "mismatch",
+      "step": 2,
+      "fields": {
+        "stock": {
+          "expected": {
+            "penny": 20,
+            "cable": 12,
+            "case": 5,
+            "stand": 3,
+            "hub": 12,
+            "kit": 10,
+            "pro": 2
+          },
+          "actual": {
+            "penny": 20,
+            "cable": 12,
+            "case": 5,
+            "stand": 3,
+            "hub": 10,
+            "kit": 10,
+            "pro": 2
+          }
+        }
+      }
+    }
+  },
+  "M6": {
+    "category": "狀態更新",
+    "description": "結帳成功仍保留購物車",
+    "steps": [
+      [
+        "set",
+        "hub",
+        2
+      ],
+      [
+        "checkout",
+        true
+      ]
+    ],
+    "normal": null,
+    "fault": {
+      "kind": "mismatch",
+      "step": 2,
+      "fields": {
+        "cart": {
+          "expected": {},
+          "actual": {
+            "hub": 2
+          }
+        },
+        "subtotal": {
+          "expected": 0,
+          "actual": 1000
+        },
+        "total": {
+          "expected": 0,
+          "actual": 900
+        },
+        "discount": {
+          "expected": 0,
+          "actual": 100
+        }
+      }
+    }
+  },
+  "M7": {
+    "category": "規則交互",
+    "description": "移除商品後沿用舊折扣",
+    "steps": [
+      [
+        "set",
+        "kit",
+        1
+      ],
+      [
+        "remove",
+        "kit"
+      ]
+    ],
+    "normal": null,
+    "fault": {
+      "kind": "mismatch",
+      "step": 2,
+      "fields": {
+        "total": {
+          "expected": 0,
+          "actual": -100
+        },
+        "discount": {
+          "expected": 0,
+          "actual": 100
+        }
+      }
+    }
+  },
+  "M8": {
+    "category": "規則交互",
+    "description": "結帳後仍以初始庫存驗證數量",
+    "steps": [
+      [
+        "set",
+        "case",
+        3
+      ],
+      [
+        "checkout",
+        true
+      ],
+      [
+        "set",
+        "case",
+        3
+      ]
+    ],
+    "normal": null,
+    "fault": {
+      "kind": "mismatch",
+      "step": 3,
+      "fields": {
+        "status": {
+          "expected": "insufficient_stock",
+          "actual": "ok"
+        },
+        "cart": {
+          "expected": {},
+          "actual": {
+            "case": 3
+          }
+        },
+        "subtotal": {
+          "expected": 0,
+          "actual": 300
+        },
+        "total": {
+          "expected": 0,
+          "actual": 300
+        }
+      }
+    }
+  }
+}
