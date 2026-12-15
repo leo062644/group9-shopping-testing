@@ -1,0 +1,1283 @@
+{
+  "completed_utc": "2026-12-15T16:41:29.935022+00:00",
+  "action_cap": 50,
+  "browser": "159.0.4402.55",
+  "browser_channel": "msedge",
+  "python": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+  "packages": {
+    "playwright": "1.58.0",
+    "coverage": "7.10.7"
+  },
+  "formal_sha256": {
+    "summary.json": "5d9050a5be80a49557d7c98edba4ac0bb9be185557d5da1b4ddae336a2baaf38",
+    "qualification.json": "82be67cd09e0689796f26993ff890f812252d2c3d27459e7f033e7c8bf57c1fb",
+    "round-1-1.json": "c8eafab87564cf9b15753acc0edfb95108faf9be41a3184c9b06383d7105cfa5",
+    "round-2-1.json": "f292de779daf5a3df1d166aba2a85381141fd30b8d439d86dfa860a0977356dc",
+    "round-2-2.json": "4598b7fe77558de28a9c1cc08d997e466d0ee385630b0f9e04fcc7ba725daef4",
+    "round-2-3.json": "dca0e8b7e6caf79d3b65f2acc4224e390c26f5d14186d6689738686b2fc1ae54",
+    "round-2-4.json": "ce951091bc1cd730d186234f67d0f4074ec79cb32fc15cb7bd74f781915421df",
+    "round-2-5.json": "5fa403484b746cbf1a8d34e2c9f25b8f274327b1079a1ea3ae4ce22ab09d785c",
+    "round-3-1.json": "80270194d023d186beb8acd65944a0cd6e9c04d9868b53b656475fa51a7bd6ca",
+    "round-3-2.json": "4b26ffda0015cf48727dc80add9f2051803e49427cf01ec1187c0672a8bd7413",
+    "round-3-3.json": "913eae7ecb4001e490fdf818df6372b9f9656881fa74296c0b2e8ae298a83955",
+    "round-3-4.json": "a3896e60fa474dc30f93d6825b452a520a21b88624468f591bf7cc593f23714c",
+    "round-3-5.json": "7e630258a9147a2f0957bd57e2b3298becef10445c125ef7824e3e24b503a7bc",
+    "round-4-1.json": "548174b2d22078832bd628c0cc85ce45bcbecf4124e509bbf4ba39b048873cf2"
+  },
+  "rounds": [
+    {
+      "condition": "exclude_exact",
+      "method": "BVA/ECP",
+      "round": 1,
+      "archived_round": "round-1-1.json",
+      "retained_cases": 42,
+      "action_count": 59,
+      "removed_exact_before_cutoff": 8,
+      "explorations": 378,
+      "confirmations": 14,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-exclude_exact-round-1-1.json"
+      }
+    },
+    {
+      "condition": "exclude_exact",
+      "method": "Random",
+      "round": 1,
+      "archived_round": "round-2-1.json",
+      "retained_cases": 50,
+      "action_count": 157,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 450,
+      "confirmations": 10,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-exclude_exact-round-2-1.json"
+      }
+    },
+    {
+      "condition": "exclude_exact",
+      "method": "Random",
+      "round": 2,
+      "archived_round": "round-2-2.json",
+      "retained_cases": 49,
+      "action_count": 151,
+      "removed_exact_before_cutoff": 1,
+      "explorations": 441,
+      "confirmations": 8,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-exclude_exact-round-2-2.json"
+      }
+    },
+    {
+      "condition": "exclude_exact",
+      "method": "Random",
+      "round": 3,
+      "archived_round": "round-2-3.json",
+      "retained_cases": 50,
+      "action_count": 138,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 450,
+      "confirmations": 14,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7"
+      ],
+      "coverage": {
+        "covered": 15,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ]
+        ],
+        "file": "coverage-exclude_exact-round-2-3.json"
+      }
+    },
+    {
+      "condition": "exclude_exact",
+      "method": "Random",
+      "round": 4,
+      "archived_round": "round-2-4.json",
+      "retained_cases": 50,
+      "action_count": 138,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 450,
+      "confirmations": 12,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M2",
+        "M4",
+        "M5",
+        "M6",
+        "M7"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-exclude_exact-round-2-4.json"
+      }
+    },
+    {
+      "condition": "exclude_exact",
+      "method": "Random",
+      "round": 5,
+      "archived_round": "round-2-5.json",
+      "retained_cases": 50,
+      "action_count": 157,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 450,
+      "confirmations": 12,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-exclude_exact-round-2-5.json"
+      }
+    },
+    {
+      "condition": "exclude_exact",
+      "method": "PBT",
+      "round": 1,
+      "archived_round": "round-3-1.json",
+      "retained_cases": 50,
+      "action_count": 142,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 450,
+      "confirmations": 8,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M3",
+        "M4",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 14,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            55,
+            56
+          ]
+        ],
+        "file": "coverage-exclude_exact-round-3-1.json"
+      }
+    },
+    {
+      "condition": "exclude_exact",
+      "method": "PBT",
+      "round": 2,
+      "archived_round": "round-3-2.json",
+      "retained_cases": 50,
+      "action_count": 156,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 450,
+      "confirmations": 6,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 15,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ]
+        ],
+        "file": "coverage-exclude_exact-round-3-2.json"
+      }
+    },
+    {
+      "condition": "exclude_exact",
+      "method": "PBT",
+      "round": 3,
+      "archived_round": "round-3-3.json",
+      "retained_cases": 50,
+      "action_count": 150,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 450,
+      "confirmations": 8,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M2",
+        "M4",
+        "M5"
+      ],
+      "coverage": {
+        "covered": 12,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            43,
+            -42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            55,
+            57
+          ]
+        ],
+        "file": "coverage-exclude_exact-round-3-3.json"
+      }
+    },
+    {
+      "condition": "exclude_exact",
+      "method": "PBT",
+      "round": 4,
+      "archived_round": "round-3-4.json",
+      "retained_cases": 50,
+      "action_count": 167,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 450,
+      "confirmations": 8,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M2",
+        "M4",
+        "M6",
+        "M7"
+      ],
+      "coverage": {
+        "covered": 14,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            55,
+            56
+          ]
+        ],
+        "file": "coverage-exclude_exact-round-3-4.json"
+      }
+    },
+    {
+      "condition": "exclude_exact",
+      "method": "PBT",
+      "round": 5,
+      "archived_round": "round-3-5.json",
+      "retained_cases": 50,
+      "action_count": 176,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 450,
+      "confirmations": 10,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-exclude_exact-round-3-5.json"
+      }
+    },
+    {
+      "condition": "exclude_exact",
+      "method": "Codex LLM",
+      "round": 1,
+      "archived_round": "round-4-1.json",
+      "retained_cases": 47,
+      "action_count": 108,
+      "removed_exact_before_cutoff": 3,
+      "explorations": 423,
+      "confirmations": 16,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-exclude_exact-round-4-1.json"
+      }
+    },
+    {
+      "condition": "action_cap",
+      "method": "BVA/ECP",
+      "round": 1,
+      "archived_round": "round-1-1.json",
+      "retained_cases": 40,
+      "action_count": 49,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 360,
+      "confirmations": 14,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-action_cap-round-1-1.json"
+      }
+    },
+    {
+      "condition": "action_cap",
+      "method": "Random",
+      "round": 1,
+      "archived_round": "round-2-1.json",
+      "retained_cases": 16,
+      "action_count": 49,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 144,
+      "confirmations": 6,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M4",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 15,
+        "total": 16,
+        "missing": [
+          [
+            55,
+            56
+          ]
+        ],
+        "file": "coverage-action_cap-round-2-1.json"
+      }
+    },
+    {
+      "condition": "action_cap",
+      "method": "Random",
+      "round": 2,
+      "archived_round": "round-2-2.json",
+      "retained_cases": 18,
+      "action_count": 49,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 162,
+      "confirmations": 6,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "coverage": {
+        "covered": 13,
+        "total": 16,
+        "missing": [
+          [
+            43,
+            -42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            55,
+            57
+          ]
+        ],
+        "file": "coverage-action_cap-round-2-2.json"
+      }
+    },
+    {
+      "condition": "action_cap",
+      "method": "Random",
+      "round": 3,
+      "archived_round": "round-2-3.json",
+      "retained_cases": 18,
+      "action_count": 48,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 162,
+      "confirmations": 10,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M3",
+        "M4",
+        "M6",
+        "M7"
+      ],
+      "coverage": {
+        "covered": 14,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            55,
+            56
+          ]
+        ],
+        "file": "coverage-action_cap-round-2-3.json"
+      }
+    },
+    {
+      "condition": "action_cap",
+      "method": "Random",
+      "round": 4,
+      "archived_round": "round-2-4.json",
+      "retained_cases": 18,
+      "action_count": 48,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 162,
+      "confirmations": 6,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M2",
+        "M4",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 14,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            55,
+            56
+          ]
+        ],
+        "file": "coverage-action_cap-round-2-4.json"
+      }
+    },
+    {
+      "condition": "action_cap",
+      "method": "Random",
+      "round": 5,
+      "archived_round": "round-2-5.json",
+      "retained_cases": 14,
+      "action_count": 48,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 126,
+      "confirmations": 8,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "coverage": {
+        "covered": 10,
+        "total": 16,
+        "missing": [
+          [
+            33,
+            34
+          ],
+          [
+            43,
+            -42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            53,
+            55
+          ],
+          [
+            55,
+            56
+          ],
+          [
+            55,
+            57
+          ]
+        ],
+        "file": "coverage-action_cap-round-2-5.json"
+      }
+    },
+    {
+      "condition": "action_cap",
+      "method": "PBT",
+      "round": 1,
+      "archived_round": "round-3-1.json",
+      "retained_cases": 20,
+      "action_count": 50,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 180,
+      "confirmations": 6,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M3",
+        "M4",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 14,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            55,
+            56
+          ]
+        ],
+        "file": "coverage-action_cap-round-3-1.json"
+      }
+    },
+    {
+      "condition": "action_cap",
+      "method": "PBT",
+      "round": 2,
+      "archived_round": "round-3-2.json",
+      "retained_cases": 20,
+      "action_count": 50,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 180,
+      "confirmations": 2,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M4"
+      ],
+      "coverage": {
+        "covered": 10,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            43,
+            -42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            53,
+            55
+          ],
+          [
+            55,
+            56
+          ],
+          [
+            55,
+            57
+          ]
+        ],
+        "file": "coverage-action_cap-round-3-2.json"
+      }
+    },
+    {
+      "condition": "action_cap",
+      "method": "PBT",
+      "round": 3,
+      "archived_round": "round-3-3.json",
+      "retained_cases": 19,
+      "action_count": 49,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 171,
+      "confirmations": 6,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M4",
+        "M5"
+      ],
+      "coverage": {
+        "covered": 11,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            33,
+            34
+          ],
+          [
+            43,
+            -42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            55,
+            57
+          ]
+        ],
+        "file": "coverage-action_cap-round-3-3.json"
+      }
+    },
+    {
+      "condition": "action_cap",
+      "method": "PBT",
+      "round": 4,
+      "archived_round": "round-3-4.json",
+      "retained_cases": 16,
+      "action_count": 49,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 144,
+      "confirmations": 4,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M2",
+        "M4"
+      ],
+      "coverage": {
+        "covered": 10,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            43,
+            -42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            53,
+            55
+          ],
+          [
+            55,
+            56
+          ],
+          [
+            55,
+            57
+          ]
+        ],
+        "file": "coverage-action_cap-round-3-4.json"
+      }
+    },
+    {
+      "condition": "action_cap",
+      "method": "PBT",
+      "round": 5,
+      "archived_round": "round-3-5.json",
+      "retained_cases": 18,
+      "action_count": 48,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 162,
+      "confirmations": 4,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M3",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 15,
+        "total": 16,
+        "missing": [
+          [
+            55,
+            56
+          ]
+        ],
+        "file": "coverage-action_cap-round-3-5.json"
+      }
+    },
+    {
+      "condition": "action_cap",
+      "method": "Codex LLM",
+      "round": 1,
+      "archived_round": "round-4-1.json",
+      "retained_cases": 31,
+      "action_count": 50,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 279,
+      "confirmations": 16,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8"
+      ],
+      "coverage": {
+        "covered": 15,
+        "total": 16,
+        "missing": [
+          [
+            53,
+            54
+          ]
+        ],
+        "file": "coverage-action_cap-round-4-1.json"
+      }
+    },
+    {
+      "condition": "both",
+      "method": "BVA/ECP",
+      "round": 1,
+      "archived_round": "round-1-1.json",
+      "retained_cases": 38,
+      "action_count": 50,
+      "removed_exact_before_cutoff": 7,
+      "explorations": 342,
+      "confirmations": 14,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7"
+      ],
+      "coverage": {
+        "covered": 16,
+        "total": 16,
+        "missing": [],
+        "file": "coverage-both-round-1-1.json"
+      }
+    },
+    {
+      "condition": "both",
+      "method": "Random",
+      "round": 1,
+      "archived_round": "round-2-1.json",
+      "retained_cases": 16,
+      "action_count": 49,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 144,
+      "confirmations": 6,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M4",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 15,
+        "total": 16,
+        "missing": [
+          [
+            55,
+            56
+          ]
+        ],
+        "file": "coverage-both-round-2-1.json"
+      }
+    },
+    {
+      "condition": "both",
+      "method": "Random",
+      "round": 2,
+      "archived_round": "round-2-2.json",
+      "retained_cases": 18,
+      "action_count": 49,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 162,
+      "confirmations": 6,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "coverage": {
+        "covered": 13,
+        "total": 16,
+        "missing": [
+          [
+            43,
+            -42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            55,
+            57
+          ]
+        ],
+        "file": "coverage-both-round-2-2.json"
+      }
+    },
+    {
+      "condition": "both",
+      "method": "Random",
+      "round": 3,
+      "archived_round": "round-2-3.json",
+      "retained_cases": 18,
+      "action_count": 48,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 162,
+      "confirmations": 10,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M3",
+        "M4",
+        "M6",
+        "M7"
+      ],
+      "coverage": {
+        "covered": 14,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            55,
+            56
+          ]
+        ],
+        "file": "coverage-both-round-2-3.json"
+      }
+    },
+    {
+      "condition": "both",
+      "method": "Random",
+      "round": 4,
+      "archived_round": "round-2-4.json",
+      "retained_cases": 18,
+      "action_count": 48,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 162,
+      "confirmations": 6,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M2",
+        "M4",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 14,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            55,
+            56
+          ]
+        ],
+        "file": "coverage-both-round-2-4.json"
+      }
+    },
+    {
+      "condition": "both",
+      "method": "Random",
+      "round": 5,
+      "archived_round": "round-2-5.json",
+      "retained_cases": 14,
+      "action_count": 48,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 126,
+      "confirmations": 8,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "coverage": {
+        "covered": 10,
+        "total": 16,
+        "missing": [
+          [
+            33,
+            34
+          ],
+          [
+            43,
+            -42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            53,
+            55
+          ],
+          [
+            55,
+            56
+          ],
+          [
+            55,
+            57
+          ]
+        ],
+        "file": "coverage-both-round-2-5.json"
+      }
+    },
+    {
+      "condition": "both",
+      "method": "PBT",
+      "round": 1,
+      "archived_round": "round-3-1.json",
+      "retained_cases": 20,
+      "action_count": 50,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 180,
+      "confirmations": 6,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M3",
+        "M4",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 14,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            55,
+            56
+          ]
+        ],
+        "file": "coverage-both-round-3-1.json"
+      }
+    },
+    {
+      "condition": "both",
+      "method": "PBT",
+      "round": 2,
+      "archived_round": "round-3-2.json",
+      "retained_cases": 20,
+      "action_count": 50,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 180,
+      "confirmations": 2,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M4"
+      ],
+      "coverage": {
+        "covered": 10,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            43,
+            -42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            53,
+            55
+          ],
+          [
+            55,
+            56
+          ],
+          [
+            55,
+            57
+          ]
+        ],
+        "file": "coverage-both-round-3-2.json"
+      }
+    },
+    {
+      "condition": "both",
+      "method": "PBT",
+      "round": 3,
+      "archived_round": "round-3-3.json",
+      "retained_cases": 19,
+      "action_count": 49,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 171,
+      "confirmations": 6,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M4",
+        "M5"
+      ],
+      "coverage": {
+        "covered": 11,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            33,
+            34
+          ],
+          [
+            43,
+            -42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            55,
+            57
+          ]
+        ],
+        "file": "coverage-both-round-3-3.json"
+      }
+    },
+    {
+      "condition": "both",
+      "method": "PBT",
+      "round": 4,
+      "archived_round": "round-3-4.json",
+      "retained_cases": 16,
+      "action_count": 49,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 144,
+      "confirmations": 4,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M2",
+        "M4"
+      ],
+      "coverage": {
+        "covered": 10,
+        "total": 16,
+        "missing": [
+          [
+            29,
+            30
+          ],
+          [
+            43,
+            -42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            53,
+            55
+          ],
+          [
+            55,
+            56
+          ],
+          [
+            55,
+            57
+          ]
+        ],
+        "file": "coverage-both-round-3-4.json"
+      }
+    },
+    {
+      "condition": "both",
+      "method": "PBT",
+      "round": 5,
+      "archived_round": "round-3-5.json",
+      "retained_cases": 18,
+      "action_count": 48,
+      "removed_exact_before_cutoff": 0,
+      "explorations": 162,
+      "confirmations": 4,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M3",
+        "M6"
+      ],
+      "coverage": {
+        "covered": 15,
+        "total": 16,
+        "missing": [
+          [
+            55,
+            56
+          ]
+        ],
+        "file": "coverage-both-round-3-5.json"
+      }
+    },
+    {
+      "condition": "both",
+      "method": "Codex LLM",
+      "round": 1,
+      "archived_round": "round-4-1.json",
+      "retained_cases": 28,
+      "action_count": 47,
+      "removed_exact_before_cutoff": 3,
+      "explorations": 252,
+      "confirmations": 16,
+      "normal_mismatches": 0,
+      "execution_errors": 0,
+      "confirmed": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8"
+      ],
+      "coverage": {
+        "covered": 15,
+        "total": 16,
+        "missing": [
+          [
+            53,
+            54
+          ]
+        ],
+        "file": "coverage-both-round-4-1.json"
+      }
+    }
+  ]
+}

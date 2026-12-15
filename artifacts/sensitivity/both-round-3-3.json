@@ -1,0 +1,161 @@
+{
+  "condition": "both",
+  "method": "PBT",
+  "round": 3,
+  "archived_round": "round-3-3.json",
+  "retained_cases": 19,
+  "action_count": 49,
+  "removed_exact_before_cutoff": 0,
+  "explorations": 171,
+  "confirmations": 6,
+  "normal_mismatches": 0,
+  "execution_errors": 0,
+  "confirmed": [
+    "M1",
+    "M4",
+    "M5"
+  ],
+  "coverage": {
+    "covered": 11,
+    "total": 16,
+    "missing": [
+      [
+        29,
+        30
+      ],
+      [
+        33,
+        34
+      ],
+      [
+        43,
+        -42
+      ],
+      [
+        43,
+        44
+      ],
+      [
+        55,
+        57
+      ]
+    ],
+    "file": "coverage-both-round-3-3.json"
+  },
+  "case_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "mismatch_case_ids": {
+    "M1": [
+      10
+    ],
+    "M2": [],
+    "M3": [],
+    "M4": [
+      6
+    ],
+    "M5": [
+      10
+    ],
+    "M6": [],
+    "M7": [],
+    "M8": []
+  },
+  "witnesses": {
+    "M1": {
+      "case_id": 10,
+      "difference": {
+        "kind": "mismatch",
+        "step": 1,
+        "fields": {
+          "status": {
+            "expected": "ok",
+            "actual": "invalid_quantity"
+          },
+          "cart": {
+            "expected": {
+              "pro": 1
+            },
+            "actual": {}
+          },
+          "subtotal": {
+            "expected": 1001,
+            "actual": 0
+          },
+          "total": {
+            "expected": 901,
+            "actual": 0
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 0
+          }
+        }
+      }
+    },
+    "M4": {
+      "case_id": 6,
+      "difference": {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "total": {
+            "expected": 2400,
+            "actual": 2250
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 250
+          }
+        }
+      }
+    },
+    "M5": {
+      "case_id": 10,
+      "difference": {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "stock": {
+            "expected": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 2
+            },
+            "actual": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

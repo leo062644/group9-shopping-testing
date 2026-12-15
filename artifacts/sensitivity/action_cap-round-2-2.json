@@ -1,0 +1,140 @@
+{
+  "condition": "action_cap",
+  "method": "Random",
+  "round": 2,
+  "archived_round": "round-2-2.json",
+  "retained_cases": 18,
+  "action_count": 49,
+  "removed_exact_before_cutoff": 0,
+  "explorations": 162,
+  "confirmations": 6,
+  "normal_mismatches": 0,
+  "execution_errors": 0,
+  "confirmed": [
+    "M3",
+    "M4",
+    "M5"
+  ],
+  "coverage": {
+    "covered": 13,
+    "total": 16,
+    "missing": [
+      [
+        43,
+        -42
+      ],
+      [
+        43,
+        44
+      ],
+      [
+        55,
+        57
+      ]
+    ],
+    "file": "coverage-action_cap-round-2-2.json"
+  },
+  "case_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "mismatch_case_ids": {
+    "M1": [],
+    "M2": [],
+    "M3": [
+      13
+    ],
+    "M4": [
+      6,
+      16,
+      18
+    ],
+    "M5": [
+      18
+    ],
+    "M6": [],
+    "M7": [],
+    "M8": []
+  },
+  "witnesses": {
+    "M3": {
+      "case_id": 13,
+      "difference": {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "total": {
+            "expected": 900,
+            "actual": 1000
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 0
+          }
+        }
+      }
+    },
+    "M4": {
+      "case_id": 6,
+      "difference": {
+        "kind": "mismatch",
+        "step": 1,
+        "fields": {
+          "total": {
+            "expected": 7900,
+            "actual": 7200
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 800
+          }
+        }
+      }
+    },
+    "M5": {
+      "case_id": 18,
+      "difference": {
+        "kind": "mismatch",
+        "step": 2,
+        "fields": {
+          "stock": {
+            "expected": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 2
+            },
+            "actual": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 3,
+              "kit": 10,
+              "pro": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}

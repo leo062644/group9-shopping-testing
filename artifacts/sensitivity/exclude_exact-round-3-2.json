@@ -1,0 +1,173 @@
+{
+  "condition": "exclude_exact",
+  "method": "PBT",
+  "round": 2,
+  "archived_round": "round-3-2.json",
+  "retained_cases": 50,
+  "action_count": 156,
+  "removed_exact_before_cutoff": 0,
+  "explorations": 450,
+  "confirmations": 6,
+  "normal_mismatches": 0,
+  "execution_errors": 0,
+  "confirmed": [
+    "M4",
+    "M5",
+    "M6"
+  ],
+  "coverage": {
+    "covered": 15,
+    "total": 16,
+    "missing": [
+      [
+        29,
+        30
+      ]
+    ],
+    "file": "coverage-exclude_exact-round-3-2.json"
+  },
+  "case_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "mismatch_case_ids": {
+    "M1": [],
+    "M2": [],
+    "M3": [],
+    "M4": [
+      9
+    ],
+    "M5": [
+      48,
+      49,
+      50
+    ],
+    "M6": [
+      39,
+      40,
+      41,
+      48
+    ],
+    "M7": [],
+    "M8": []
+  },
+  "witnesses": {
+    "M4": {
+      "case_id": 9,
+      "difference": {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "total": {
+            "expected": 8900,
+            "actual": 8100
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 900
+          }
+        }
+      }
+    },
+    "M5": {
+      "case_id": 48,
+      "difference": {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "stock": {
+            "expected": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 2
+            },
+            "actual": {
+              "penny": 20,
+              "cable": 3,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 2
+            }
+          }
+        }
+      }
+    },
+    "M6": {
+      "case_id": 39,
+      "difference": {
+        "kind": "mismatch",
+        "step": 2,
+        "fields": {
+          "cart": {
+            "expected": {},
+            "actual": {
+              "cable": 3
+            }
+          },
+          "subtotal": {
+            "expected": 0,
+            "actual": 297
+          },
+          "total": {
+            "expected": 0,
+            "actual": 297
+          }
+        }
+      }
+    }
+  }
+}

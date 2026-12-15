@@ -1,0 +1,180 @@
+{
+  "condition": "action_cap",
+  "method": "Random",
+  "round": 5,
+  "archived_round": "round-2-5.json",
+  "retained_cases": 14,
+  "action_count": 48,
+  "removed_exact_before_cutoff": 0,
+  "explorations": 126,
+  "confirmations": 8,
+  "normal_mismatches": 0,
+  "execution_errors": 0,
+  "confirmed": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+  ],
+  "coverage": {
+    "covered": 10,
+    "total": 16,
+    "missing": [
+      [
+        33,
+        34
+      ],
+      [
+        43,
+        -42
+      ],
+      [
+        43,
+        44
+      ],
+      [
+        53,
+        55
+      ],
+      [
+        55,
+        56
+      ],
+      [
+        55,
+        57
+      ]
+    ],
+    "file": "coverage-action_cap-round-2-5.json"
+  },
+  "case_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "mismatch_case_ids": {
+    "M1": [
+      4
+    ],
+    "M2": [
+      2,
+      4
+    ],
+    "M3": [
+      3
+    ],
+    "M4": [
+      2,
+      14
+    ],
+    "M5": [],
+    "M6": [],
+    "M7": [],
+    "M8": []
+  },
+  "witnesses": {
+    "M1": {
+      "case_id": 4,
+      "difference": {
+        "kind": "mismatch",
+        "step": 2,
+        "fields": {
+          "status": {
+            "expected": "ok",
+            "actual": "invalid_quantity"
+          },
+          "cart": {
+            "expected": {
+              "penny": 1
+            },
+            "actual": {}
+          },
+          "subtotal": {
+            "expected": 1,
+            "actual": 0
+          },
+          "total": {
+            "expected": 1,
+            "actual": 0
+          }
+        }
+      }
+    },
+    "M2": {
+      "case_id": 2,
+      "difference": {
+        "kind": "mismatch",
+        "step": 2,
+        "fields": {
+          "status": {
+            "expected": "ok",
+            "actual": "insufficient_stock"
+          },
+          "cart": {
+            "expected": {
+              "stand": 3
+            },
+            "actual": {}
+          },
+          "subtotal": {
+            "expected": 1497,
+            "actual": 0
+          },
+          "total": {
+            "expected": 1397,
+            "actual": 0
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 0
+          }
+        }
+      }
+    },
+    "M3": {
+      "case_id": 3,
+      "difference": {
+        "kind": "mismatch",
+        "step": 4,
+        "fields": {
+          "total": {
+            "expected": 900,
+            "actual": 1000
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 0
+          }
+        }
+      }
+    },
+    "M4": {
+      "case_id": 2,
+      "difference": {
+        "kind": "mismatch",
+        "step": 2,
+        "fields": {
+          "total": {
+            "expected": 1397,
+            "actual": 1348
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 149
+          }
+        }
+      }
+    }
+  }
+}

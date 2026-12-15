@@ -1,0 +1,100 @@
+{
+  "condition": "action_cap",
+  "method": "PBT",
+  "round": 2,
+  "archived_round": "round-3-2.json",
+  "retained_cases": 20,
+  "action_count": 50,
+  "removed_exact_before_cutoff": 0,
+  "explorations": 180,
+  "confirmations": 2,
+  "normal_mismatches": 0,
+  "execution_errors": 0,
+  "confirmed": [
+    "M4"
+  ],
+  "coverage": {
+    "covered": 10,
+    "total": 16,
+    "missing": [
+      [
+        29,
+        30
+      ],
+      [
+        43,
+        -42
+      ],
+      [
+        43,
+        44
+      ],
+      [
+        53,
+        55
+      ],
+      [
+        55,
+        56
+      ],
+      [
+        55,
+        57
+      ]
+    ],
+    "file": "coverage-action_cap-round-3-2.json"
+  },
+  "case_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "mismatch_case_ids": {
+    "M1": [],
+    "M2": [],
+    "M3": [],
+    "M4": [
+      9
+    ],
+    "M5": [],
+    "M6": [],
+    "M7": [],
+    "M8": []
+  },
+  "witnesses": {
+    "M4": {
+      "case_id": 9,
+      "difference": {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "total": {
+            "expected": 8900,
+            "actual": 8100
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 900
+          }
+        }
+      }
+    }
+  }
+}

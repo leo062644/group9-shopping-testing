@@ -1,0 +1,231 @@
+{
+  "condition": "exclude_exact",
+  "method": "PBT",
+  "round": 3,
+  "archived_round": "round-3-3.json",
+  "retained_cases": 50,
+  "action_count": 150,
+  "removed_exact_before_cutoff": 0,
+  "explorations": 450,
+  "confirmations": 8,
+  "normal_mismatches": 0,
+  "execution_errors": 0,
+  "confirmed": [
+    "M1",
+    "M2",
+    "M4",
+    "M5"
+  ],
+  "coverage": {
+    "covered": 12,
+    "total": 16,
+    "missing": [
+      [
+        29,
+        30
+      ],
+      [
+        43,
+        -42
+      ],
+      [
+        43,
+        44
+      ],
+      [
+        55,
+        57
+      ]
+    ],
+    "file": "coverage-exclude_exact-round-3-3.json"
+  },
+  "case_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "mismatch_case_ids": {
+    "M1": [
+      10
+    ],
+    "M2": [
+      22,
+      23,
+      38
+    ],
+    "M3": [],
+    "M4": [
+      6,
+      22,
+      23,
+      38
+    ],
+    "M5": [
+      10,
+      47,
+      48,
+      49,
+      50
+    ],
+    "M6": [],
+    "M7": [],
+    "M8": []
+  },
+  "witnesses": {
+    "M1": {
+      "case_id": 10,
+      "difference": {
+        "kind": "mismatch",
+        "step": 1,
+        "fields": {
+          "status": {
+            "expected": "ok",
+            "actual": "invalid_quantity"
+          },
+          "cart": {
+            "expected": {
+              "pro": 1
+            },
+            "actual": {}
+          },
+          "subtotal": {
+            "expected": 1001,
+            "actual": 0
+          },
+          "total": {
+            "expected": 901,
+            "actual": 0
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 0
+          }
+        }
+      }
+    },
+    "M2": {
+      "case_id": 22,
+      "difference": {
+        "kind": "mismatch",
+        "step": 5,
+        "fields": {
+          "status": {
+            "expected": "ok",
+            "actual": "insufficient_stock"
+          },
+          "cart": {
+            "expected": {
+              "pro": 2
+            },
+            "actual": {}
+          },
+          "subtotal": {
+            "expected": 2002,
+            "actual": 0
+          },
+          "total": {
+            "expected": 1902,
+            "actual": 0
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 0
+          }
+        }
+      }
+    },
+    "M4": {
+      "case_id": 6,
+      "difference": {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "total": {
+            "expected": 2400,
+            "actual": 2250
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 250
+          }
+        }
+      }
+    },
+    "M5": {
+      "case_id": 10,
+      "difference": {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "stock": {
+            "expected": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 2
+            },
+            "actual": {
+              "penny": 20,
+              "cable": 12,
+              "case": 5,
+              "stand": 3,
+              "hub": 12,
+              "kit": 10,
+              "pro": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

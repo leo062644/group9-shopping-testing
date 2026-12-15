@@ -1,0 +1,188 @@
+{
+  "condition": "action_cap",
+  "method": "Random",
+  "round": 3,
+  "archived_round": "round-2-3.json",
+  "retained_cases": 18,
+  "action_count": 48,
+  "removed_exact_before_cutoff": 0,
+  "explorations": 162,
+  "confirmations": 10,
+  "normal_mismatches": 0,
+  "execution_errors": 0,
+  "confirmed": [
+    "M1",
+    "M3",
+    "M4",
+    "M6",
+    "M7"
+  ],
+  "coverage": {
+    "covered": 14,
+    "total": 16,
+    "missing": [
+      [
+        29,
+        30
+      ],
+      [
+        55,
+        56
+      ]
+    ],
+    "file": "coverage-action_cap-round-2-3.json"
+  },
+  "case_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "mismatch_case_ids": {
+    "M1": [
+      8,
+      10,
+      18
+    ],
+    "M2": [],
+    "M3": [
+      8
+    ],
+    "M4": [
+      1,
+      5,
+      8
+    ],
+    "M5": [],
+    "M6": [
+      7,
+      8
+    ],
+    "M7": [
+      1,
+      10
+    ],
+    "M8": []
+  },
+  "witnesses": {
+    "M1": {
+      "case_id": 8,
+      "difference": {
+        "kind": "mismatch",
+        "step": 1,
+        "fields": {
+          "status": {
+            "expected": "ok",
+            "actual": "invalid_quantity"
+          },
+          "cart": {
+            "expected": {
+              "kit": 1
+            },
+            "actual": {}
+          },
+          "subtotal": {
+            "expected": 1000,
+            "actual": 0
+          },
+          "total": {
+            "expected": 900,
+            "actual": 0
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 0
+          }
+        }
+      }
+    },
+    "M3": {
+      "case_id": 8,
+      "difference": {
+        "kind": "mismatch",
+        "step": 1,
+        "fields": {
+          "total": {
+            "expected": 900,
+            "actual": 1000
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 0
+          }
+        }
+      }
+    },
+    "M4": {
+      "case_id": 1,
+      "difference": {
+        "kind": "mismatch",
+        "step": 1,
+        "fields": {
+          "total": {
+            "expected": 2900,
+            "actual": 2700
+          },
+          "discount": {
+            "expected": 100,
+            "actual": 300
+          }
+        }
+      }
+    },
+    "M6": {
+      "case_id": 7,
+      "difference": {
+        "kind": "mismatch",
+        "step": 3,
+        "fields": {
+          "cart": {
+            "expected": {},
+            "actual": {
+              "penny": 2
+            }
+          },
+          "subtotal": {
+            "expected": 0,
+            "actual": 2
+          },
+          "total": {
+            "expected": 0,
+            "actual": 2
+          }
+        }
+      }
+    },
+    "M7": {
+      "case_id": 1,
+      "difference": {
+        "kind": "mismatch",
+        "step": 2,
+        "fields": {
+          "total": {
+            "expected": 0,
+            "actual": -100
+          },
+          "discount": {
+            "expected": 0,
+            "actual": 100
+          }
+        }
+      }
+    }
+  }
+}
