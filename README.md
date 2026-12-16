@@ -1,6 +1,6 @@
 # 購物網站測試策略比較
 
-Group 9 的期末專題（Category 4: Testing Framework or Tool Development）。使用 Playwright 重播購物車案例，以同一套獨立判定器比較 BVA／ECP、Random、Hypothesis PBT 與 Codex／GPT-6.2 Sol 生成案例，並將逐步比對方法套用於公開 JavaScript 函式庫 `cart-localstorage`（1.1.3 vs 1.1.4）進行外部回歸驗證。
+Group 9 的期末專題（Category 4: Testing Framework or Tool Development）。使用 Playwright 重跑購物車案例，以獨立判定器比較 BVA／ECP、Random、Hypothesis PBT 與模型生成案例。另以凍結案例檢查六個保留缺陷，並在開源套件 cart-localstorage 與 simpleCart(js) 上驗證逐步比對方法。
 
 ## 安裝與測試
 
@@ -52,7 +52,23 @@ python cart_localstorage_replay.py . cart-fixed.json --release 1.1.4
 python cart_localstorage_discover.py . cart-discovery-replay.json
 ```
 
-單獨查核 1.1.3 會回傳結束碼 `1`（通過 4/8），1.1.4 回傳結束碼 `0`（通過 8/8）；零預知模糊探索（5 組種子 × 50 例）在 1.1.3 於 5/5 輪自動發現缺陷（59/250 失敗並自動縮減為 2 步最小反例），在 1.1.4 為 0/250 失敗。已保存結果見 [`artifacts/external/cart_localstorage_results.json`](artifacts/external/cart_localstorage_results.json) 與 [`artifacts/external/cart_localstorage_discovery.json`](artifacts/external/cart_localstorage_discovery.json)。
+單獨查核 1.1.3 會回傳結束碼 `1`（通過 4/8），1.1.4 回傳結束碼 `0`（通過 8/8）。自動探索（5 組種子各 50 例）在 1.1.3 五輪都重現已知歷史缺陷（59/250 例失敗，反例可縮減為 2 步），在 1.1.4 為 0/250 例失敗。已保存結果見 [定向回歸](artifacts/external/cart_localstorage_results.json)與[自動探索](artifacts/external/cart_localstorage_discovery.json)。
+
+## 重跑保留缺陷盲測
+
+```sh
+python blind_holdout.py artifacts/holdout-replay
+```
+
+案例、順序及操作上限先於保留缺陷凍結，見[凍結提交](https://github.com/leo062644/group9-shopping-testing/commit/57a7d702da6fb523aeb1a96a051055653042dac5)與[凍結輸入](artifacts/holdout/frozen_inputs.json)。22 批沿用既有案例或原生成器。原順序重跑全部 50 案並另計每版本至多 50 個操作的案例前綴。診斷使用正常版與缺陷版重跑。六項缺陷的資格檢查、逐例差異、重跑反例及操作預算結果見[保留缺陷結果](artifacts/holdout/results.json)。盲測以凍結案例為準，保留缺陷由同一專題團隊建立。
+
+## 重跑第二個外部驗證（simpleCart(js)）
+
+```sh
+python simplecart_replay.py artifacts/simplecart-replay.json
+```
+
+目標是 [simpleCart(js) 3.0.5 的固定提交](https://github.com/wojodesign/simplecart-js/tree/51a9a38d71ecf4c3f778467b4754c3e25a5c3d4d)。程式核對套件和 jQuery 檔案的 SHA-256，在本機瀏覽器測試合併加購、移除與減量、清空後重新載入，以及購物車件數和小計。預期金額使用整數分計算。六個定向案例、五組種子各 50 個生成案例及每步輸出保存於[外部驗證結果](artifacts/external/simplecart_results.json)。若已準備兩個符合雜湊的公開 JavaScript 檔案，可用 `--assets <目錄>` 從本機讀取。
 
 ## 重跑模型獨立批次驗證、狀態消融與案例順序分析
 
@@ -86,8 +102,10 @@ python generate_batches.py SPEC.md new-generation --model gpt-6.2-sol
 | `artifacts/formal/leaderboard.html` | 可用瀏覽器開啟的互動排行榜 |
 | [`sensitivity.py`](sensitivity.py) | 補充實驗重跑程式 |
 | [`artifacts/sensitivity/`](artifacts/sensitivity/) | 補充實驗的逐批 CSV、JSON、分支覆蓋與重現證據 |
-| [`cart_localstorage_replay.py`](cart_localstorage_replay.py)、[`cart_localstorage_discover.py`](cart_localstorage_discover.py) | `cart-localstorage` 1.1.3／1.1.4 定向回歸與零預知自動模糊探索程式 |
+| [`cart_localstorage_replay.py`](cart_localstorage_replay.py)、[`cart_localstorage_discover.py`](cart_localstorage_discover.py) | `cart-localstorage` 1.1.3／1.1.4 定向回歸與自動探索程式 |
 | [`artifacts/external/`](artifacts/external/) | 外部驗證定向結果、5 種子自動探索與反例縮減紀錄 |
+| [`blind_holdout.py`](blind_holdout.py)、[`holdout_variants.py`](holdout_variants.py)、[`blind_freeze.py`](blind_freeze.py) | 凍結案例、保留缺陷與重跑程式 |
+| [`simplecart_replay.py`](simplecart_replay.py) | 第二個外部套件的本機差異驗證程式 |
 | [`evaluation_replay.py`](evaluation_replay.py)、[`stateful_ablation.py`](stateful_ablation.py)、[`generate_batches.py`](generate_batches.py) | 順序敏感度分析、黑箱狀態導向消融與五批獨立模型案例生成／重跑程式 |
 | [`artifacts/evaluation/`](artifacts/evaluation/) | 五批模型原始輸入、操作預算結果與黑箱狀態導向消融結果 |
 
