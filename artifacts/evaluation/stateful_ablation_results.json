@@ -1,0 +1,1563 @@
+{
+  "completed_utc": "2026-12-16T09:39:39.191240+00:00",
+  "browser_version": "159.0.4402.55",
+  "browser_channel": "msedge",
+  "seeds": [
+    271,
+    433,
+    619,
+    877,
+    1069
+  ],
+  "source_sha256": {
+    "SPEC.md": "d894cd10c18f16c1f07a471dc2620cef5bf950e49b80f2455afb9b41272ea677",
+    "shop.py": "4b6217e05fecb71639e1538c775fc445cb103bb942323f251873d0f22c04a09e",
+    "oracle.py": "80a1567c56ae79c48a5775fd38db7617fbcadbbb5ed8aa4c13490d918bb08300",
+    "mutants.py": "306b9e54e5402f39e68d0f0940b9d7c892a26ab5f581ea61bc5964e995e84627",
+    "server.py": "0817b897c8678386609e76bc15fcd7272a8292f6f3d95ff3a6f1b3e8a9218343",
+    "web/index.html": "82fd463ed84a55b2aab20f8b0c42e34ab8b04a0565fc3d26fca55130effffd9a",
+    "cases/codex_batch.json": "deb22aea2947c7abff0fd357c55842f44d5c81abb18fd99731775e02bad435e8",
+    "strategies.py": "6dbe81d50fec87880b14a845bbbdb8937b94eefaac9abd5e26c0a2e395c5debd",
+    "experiment.py": "f646049fb0ba87fd5e52bf76a471138de4e222e9d5c7982536bfacb7637bab8e"
+  },
+  "full_budget": {
+    "mean_detection": 100.0,
+    "detection_sd_pp": 0.0,
+    "mean_coverage": 96.25,
+    "coverage_sd_pp": 3.4232659844072884,
+    "stock_defect_hits": 5,
+    "m7_hits": 5,
+    "hit_counts": {
+      "M1": 5,
+      "M2": 5,
+      "M3": 5,
+      "M4": 5,
+      "M5": 5,
+      "M6": 5,
+      "M7": 5,
+      "M8": 5
+    },
+    "mean_generation_ms": 0.228,
+    "mean_effective_ratio_pct": 81.3,
+    "exact_qualification_matches_per_round": [
+      1,
+      1,
+      2,
+      4,
+      0
+    ],
+    "rounds": [
+      {
+        "method": "Codex LLM",
+        "round": 1,
+        "seed": 271,
+        "cases_per_version": 50,
+        "versions": [
+          "base",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "explorations": 450,
+        "diagnostic_executions": 66,
+        "local_preparation_seconds": 4.00003045797348e-07,
+        "explore_seconds": 2.8459489999986545,
+        "diagnostic_seconds": 0.39712109999891254,
+        "normal_mismatches": 0,
+        "execution_errors": 0,
+        "confirmed": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "coverage": {
+          "covered": 16,
+          "total": 16,
+          "missing": [],
+          "file": "coverage-4-1.json"
+        },
+        "raw": "round-4-1.json",
+        "strategy": "Spec-Guided Stateful",
+        "generation_seconds": 0.000278,
+        "effective_ratio_pct": 82.1,
+        "exact_qualification_matches": 1,
+        "actions_per_version": 123
+      },
+      {
+        "method": "Codex LLM",
+        "round": 2,
+        "seed": 433,
+        "cases_per_version": 50,
+        "versions": [
+          "base",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "explorations": 450,
+        "diagnostic_executions": 70,
+        "local_preparation_seconds": 6.999980541877449e-07,
+        "explore_seconds": 3.1088540999990073,
+        "diagnostic_seconds": 0.4889932999976736,
+        "normal_mismatches": 0,
+        "execution_errors": 0,
+        "confirmed": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "coverage": {
+          "covered": 15,
+          "total": 16,
+          "missing": [
+            [
+              29,
+              30
+            ]
+          ],
+          "file": "coverage-4-2.json"
+        },
+        "raw": "round-4-2.json",
+        "strategy": "Spec-Guided Stateful",
+        "generation_seconds": 0.000217,
+        "effective_ratio_pct": 84.6,
+        "exact_qualification_matches": 1,
+        "actions_per_version": 123
+      },
+      {
+        "method": "Codex LLM",
+        "round": 3,
+        "seed": 619,
+        "cases_per_version": 50,
+        "versions": [
+          "base",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "explorations": 450,
+        "diagnostic_executions": 68,
+        "local_preparation_seconds": 6.999980541877449e-07,
+        "explore_seconds": 2.9340176999976393,
+        "diagnostic_seconds": 0.4414171000025817,
+        "normal_mismatches": 0,
+        "execution_errors": 0,
+        "confirmed": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "coverage": {
+          "covered": 16,
+          "total": 16,
+          "missing": [],
+          "file": "coverage-4-3.json"
+        },
+        "raw": "round-4-3.json",
+        "strategy": "Spec-Guided Stateful",
+        "generation_seconds": 0.000203,
+        "effective_ratio_pct": 80.0,
+        "exact_qualification_matches": 2,
+        "actions_per_version": 120
+      },
+      {
+        "method": "Codex LLM",
+        "round": 4,
+        "seed": 877,
+        "cases_per_version": 50,
+        "versions": [
+          "base",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "explorations": 450,
+        "diagnostic_executions": 80,
+        "local_preparation_seconds": 6.999980541877449e-07,
+        "explore_seconds": 2.9594863999991503,
+        "diagnostic_seconds": 0.5160677999992913,
+        "normal_mismatches": 0,
+        "execution_errors": 0,
+        "confirmed": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "coverage": {
+          "covered": 15,
+          "total": 16,
+          "missing": [
+            [
+              29,
+              30
+            ]
+          ],
+          "file": "coverage-4-4.json"
+        },
+        "raw": "round-4-4.json",
+        "strategy": "Spec-Guided Stateful",
+        "generation_seconds": 0.00021,
+        "effective_ratio_pct": 80.8,
+        "exact_qualification_matches": 4,
+        "actions_per_version": 120
+      },
+      {
+        "method": "Codex LLM",
+        "round": 5,
+        "seed": 1069,
+        "cases_per_version": 50,
+        "versions": [
+          "base",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "explorations": 450,
+        "diagnostic_executions": 68,
+        "local_preparation_seconds": 6.000009307172149e-07,
+        "explore_seconds": 2.9345546000040486,
+        "diagnostic_seconds": 0.4209646999988763,
+        "normal_mismatches": 0,
+        "execution_errors": 0,
+        "confirmed": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "coverage": {
+          "covered": 15,
+          "total": 16,
+          "missing": [
+            [
+              29,
+              30
+            ]
+          ],
+          "file": "coverage-4-5.json"
+        },
+        "raw": "round-4-5.json",
+        "strategy": "Spec-Guided Stateful",
+        "generation_seconds": 0.000233,
+        "effective_ratio_pct": 78.8,
+        "exact_qualification_matches": 0,
+        "actions_per_version": 118
+      }
+    ]
+  },
+  "exclude_exact": {
+    "mean_detection": 100.0,
+    "detection_sd_pp": 0.0,
+    "mean_coverage": 96.25,
+    "coverage_sd_pp": 3.4232659844072884,
+    "stock_defect_hits": 5,
+    "m7_hits": 5,
+    "hit_counts": {
+      "M1": 5,
+      "M2": 5,
+      "M3": 5,
+      "M4": 5,
+      "M5": 5,
+      "M6": 5,
+      "M7": 5,
+      "M8": 5
+    },
+    "mean_generation_ms": 0.228,
+    "mean_effective_ratio_pct": 81.3,
+    "exact_qualification_matches_per_round": [
+      1,
+      1,
+      2,
+      4,
+      0
+    ],
+    "rounds": [
+      {
+        "method": "Codex LLM",
+        "round": 1,
+        "seed": 271,
+        "cases_per_version": 49,
+        "versions": [
+          "base",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "explorations": 441,
+        "diagnostic_executions": 66,
+        "local_preparation_seconds": 9.20000093174167e-06,
+        "explore_seconds": 2.947380900001008,
+        "diagnostic_seconds": 0.4262975000019651,
+        "normal_mismatches": 0,
+        "execution_errors": 0,
+        "confirmed": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "coverage": {
+          "covered": 16,
+          "total": 16,
+          "missing": [],
+          "file": "coverage-4-1.json"
+        },
+        "raw": "round-4-1.json",
+        "strategy": "Spec-Guided Stateful",
+        "generation_seconds": 0.000278,
+        "effective_ratio_pct": 82.1,
+        "exact_qualification_matches": 1,
+        "actions_per_version": 120
+      },
+      {
+        "method": "Codex LLM",
+        "round": 2,
+        "seed": 433,
+        "cases_per_version": 49,
+        "versions": [
+          "base",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "explorations": 441,
+        "diagnostic_executions": 72,
+        "local_preparation_seconds": 6.999980541877449e-07,
+        "explore_seconds": 2.920234500004881,
+        "diagnostic_seconds": 0.44418309999309713,
+        "normal_mismatches": 0,
+        "execution_errors": 0,
+        "confirmed": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "coverage": {
+          "covered": 15,
+          "total": 16,
+          "missing": [
+            [
+              29,
+              30
+            ]
+          ],
+          "file": "coverage-4-2.json"
+        },
+        "raw": "round-4-2.json",
+        "strategy": "Spec-Guided Stateful",
+        "generation_seconds": 0.000217,
+        "effective_ratio_pct": 84.6,
+        "exact_qualification_matches": 1,
+        "actions_per_version": 121
+      },
+      {
+        "method": "Codex LLM",
+        "round": 3,
+        "seed": 619,
+        "cases_per_version": 48,
+        "versions": [
+          "base",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "explorations": 432,
+        "diagnostic_executions": 68,
+        "local_preparation_seconds": 9.00003215065226e-07,
+        "explore_seconds": 2.8124606999990647,
+        "diagnostic_seconds": 0.4188470999979472,
+        "normal_mismatches": 0,
+        "execution_errors": 0,
+        "confirmed": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "coverage": {
+          "covered": 16,
+          "total": 16,
+          "missing": [],
+          "file": "coverage-4-3.json"
+        },
+        "raw": "round-4-3.json",
+        "strategy": "Spec-Guided Stateful",
+        "generation_seconds": 0.000203,
+        "effective_ratio_pct": 80.0,
+        "exact_qualification_matches": 2,
+        "actions_per_version": 117
+      },
+      {
+        "method": "Codex LLM",
+        "round": 4,
+        "seed": 877,
+        "cases_per_version": 46,
+        "versions": [
+          "base",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "explorations": 414,
+        "diagnostic_executions": 80,
+        "local_preparation_seconds": 7.999988156370819e-07,
+        "explore_seconds": 2.5814451000005647,
+        "diagnostic_seconds": 0.5187116000015521,
+        "normal_mismatches": 0,
+        "execution_errors": 0,
+        "confirmed": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "coverage": {
+          "covered": 15,
+          "total": 16,
+          "missing": [
+            [
+              29,
+              30
+            ]
+          ],
+          "file": "coverage-4-4.json"
+        },
+        "raw": "round-4-4.json",
+        "strategy": "Spec-Guided Stateful",
+        "generation_seconds": 0.00021,
+        "effective_ratio_pct": 80.8,
+        "exact_qualification_matches": 4,
+        "actions_per_version": 112
+      },
+      {
+        "method": "Codex LLM",
+        "round": 5,
+        "seed": 1069,
+        "cases_per_version": 50,
+        "versions": [
+          "base",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "explorations": 450,
+        "diagnostic_executions": 68,
+        "local_preparation_seconds": 1.0999974620062858e-06,
+        "explore_seconds": 2.8656886000026134,
+        "diagnostic_seconds": 0.4220195000016247,
+        "normal_mismatches": 0,
+        "execution_errors": 0,
+        "confirmed": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8"
+        ],
+        "coverage": {
+          "covered": 15,
+          "total": 16,
+          "missing": [
+            [
+              29,
+              30
+            ]
+          ],
+          "file": "coverage-4-5.json"
+        },
+        "raw": "round-4-5.json",
+        "strategy": "Spec-Guided Stateful",
+        "generation_seconds": 0.000233,
+        "effective_ratio_pct": 78.8,
+        "exact_qualification_matches": 0,
+        "actions_per_version": 118
+      }
+    ]
+  },
+  "action_cap_profiles_exclude_exact": [
+    {
+      "action_cap": 25,
+      "exclude_exact": true,
+      "mean_detection": 90.0,
+      "detection_sd_pp": 13.693063937629153,
+      "mean_coverage": 88.75,
+      "stock_defect_hits": 5,
+      "m7_hits": 3,
+      "actions_range": [
+        23,
+        25
+      ],
+      "rounds": [
+        {
+          "method": "Codex LLM",
+          "round": 1,
+          "seed": 271,
+          "cases_per_version": 12,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 108,
+          "diagnostic_executions": 66,
+          "local_preparation_seconds": 7.999988156370819e-07,
+          "explore_seconds": 0.7127123000027495,
+          "diagnostic_seconds": 0.4438040999993973,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 15,
+            "total": 16,
+            "missing": [
+              [
+                31,
+                32
+              ]
+            ],
+            "file": "coverage-4-1.json"
+          },
+          "raw": "round-4-1.json",
+          "actions_per_version": 23
+        },
+        {
+          "method": "Codex LLM",
+          "round": 2,
+          "seed": 433,
+          "cases_per_version": 10,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 90,
+          "diagnostic_executions": 72,
+          "local_preparation_seconds": 8.00002453615889e-07,
+          "explore_seconds": 0.582911100002093,
+          "diagnostic_seconds": 0.45031669999298174,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 14,
+            "total": 16,
+            "missing": [
+              [
+                29,
+                30
+              ],
+              [
+                53,
+                54
+              ]
+            ],
+            "file": "coverage-4-2.json"
+          },
+          "raw": "round-4-2.json",
+          "actions_per_version": 25
+        },
+        {
+          "method": "Codex LLM",
+          "round": 3,
+          "seed": 619,
+          "cases_per_version": 11,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 99,
+          "diagnostic_executions": 48,
+          "local_preparation_seconds": 1.1000010999850929e-06,
+          "explore_seconds": 0.6166097999921476,
+          "diagnostic_seconds": 0.2862764000019524,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M6",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 14,
+            "total": 16,
+            "missing": [
+              [
+                29,
+                30
+              ],
+              [
+                55,
+                56
+              ]
+            ],
+            "file": "coverage-4-3.json"
+          },
+          "raw": "round-4-3.json",
+          "actions_per_version": 24
+        },
+        {
+          "method": "Codex LLM",
+          "round": 4,
+          "seed": 877,
+          "cases_per_version": 10,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 90,
+          "diagnostic_executions": 80,
+          "local_preparation_seconds": 7.999988156370819e-07,
+          "explore_seconds": 0.59896540000409,
+          "diagnostic_seconds": 0.5100669000021298,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 14,
+            "total": 16,
+            "missing": [
+              [
+                29,
+                30
+              ],
+              [
+                53,
+                54
+              ]
+            ],
+            "file": "coverage-4-4.json"
+          },
+          "raw": "round-4-4.json",
+          "actions_per_version": 25
+        },
+        {
+          "method": "Codex LLM",
+          "round": 5,
+          "seed": 1069,
+          "cases_per_version": 11,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 99,
+          "diagnostic_executions": 40,
+          "local_preparation_seconds": 7.999988156370819e-07,
+          "explore_seconds": 0.6609048999962397,
+          "diagnostic_seconds": 0.25514799999655224,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M4",
+            "M5",
+            "M6",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 14,
+            "total": 16,
+            "missing": [
+              [
+                29,
+                30
+              ],
+              [
+                53,
+                54
+              ]
+            ],
+            "file": "coverage-4-5.json"
+          },
+          "raw": "round-4-5.json",
+          "actions_per_version": 24
+        }
+      ]
+    },
+    {
+      "action_cap": 50,
+      "exclude_exact": true,
+      "mean_detection": 100.0,
+      "detection_sd_pp": 0.0,
+      "mean_coverage": 95.0,
+      "stock_defect_hits": 5,
+      "m7_hits": 5,
+      "actions_range": [
+        49,
+        50
+      ],
+      "rounds": [
+        {
+          "method": "Codex LLM",
+          "round": 1,
+          "seed": 271,
+          "cases_per_version": 23,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 207,
+          "diagnostic_executions": 66,
+          "local_preparation_seconds": 1.0000003385357559e-06,
+          "explore_seconds": 1.3238783000015246,
+          "diagnostic_seconds": 0.40990489999603597,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 16,
+            "total": 16,
+            "missing": [],
+            "file": "coverage-4-1.json"
+          },
+          "raw": "round-4-1.json",
+          "actions_per_version": 49
+        },
+        {
+          "method": "Codex LLM",
+          "round": 2,
+          "seed": 433,
+          "cases_per_version": 21,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 189,
+          "diagnostic_executions": 72,
+          "local_preparation_seconds": 1.0000003385357559e-06,
+          "explore_seconds": 1.2730177999983425,
+          "diagnostic_seconds": 0.4875996000082523,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 15,
+            "total": 16,
+            "missing": [
+              [
+                29,
+                30
+              ]
+            ],
+            "file": "coverage-4-2.json"
+          },
+          "raw": "round-4-2.json",
+          "actions_per_version": 50
+        },
+        {
+          "method": "Codex LLM",
+          "round": 3,
+          "seed": 619,
+          "cases_per_version": 21,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 189,
+          "diagnostic_executions": 68,
+          "local_preparation_seconds": 7.00001692166552e-07,
+          "explore_seconds": 1.2139523999976518,
+          "diagnostic_seconds": 0.4114945999936026,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 16,
+            "total": 16,
+            "missing": [],
+            "file": "coverage-4-3.json"
+          },
+          "raw": "round-4-3.json",
+          "actions_per_version": 49
+        },
+        {
+          "method": "Codex LLM",
+          "round": 4,
+          "seed": 877,
+          "cases_per_version": 21,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 189,
+          "diagnostic_executions": 80,
+          "local_preparation_seconds": 7.999988156370819e-07,
+          "explore_seconds": 1.183724100003019,
+          "diagnostic_seconds": 0.4896373000010499,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 14,
+            "total": 16,
+            "missing": [
+              [
+                29,
+                30
+              ],
+              [
+                53,
+                54
+              ]
+            ],
+            "file": "coverage-4-4.json"
+          },
+          "raw": "round-4-4.json",
+          "actions_per_version": 50
+        },
+        {
+          "method": "Codex LLM",
+          "round": 5,
+          "seed": 1069,
+          "cases_per_version": 21,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 189,
+          "diagnostic_executions": 68,
+          "local_preparation_seconds": 8.00002453615889e-07,
+          "explore_seconds": 1.331927999995969,
+          "diagnostic_seconds": 0.4693455999949947,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 15,
+            "total": 16,
+            "missing": [
+              [
+                29,
+                30
+              ]
+            ],
+            "file": "coverage-4-5.json"
+          },
+          "raw": "round-4-5.json",
+          "actions_per_version": 49
+        }
+      ]
+    },
+    {
+      "action_cap": 75,
+      "exclude_exact": true,
+      "mean_detection": 100.0,
+      "detection_sd_pp": 0.0,
+      "mean_coverage": 95.0,
+      "stock_defect_hits": 5,
+      "m7_hits": 5,
+      "actions_range": [
+        73,
+        75
+      ],
+      "rounds": [
+        {
+          "method": "Codex LLM",
+          "round": 1,
+          "seed": 271,
+          "cases_per_version": 32,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 288,
+          "diagnostic_executions": 66,
+          "local_preparation_seconds": 1.0000003385357559e-06,
+          "explore_seconds": 1.815171400001418,
+          "diagnostic_seconds": 0.41204300000026706,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 16,
+            "total": 16,
+            "missing": [],
+            "file": "coverage-4-1.json"
+          },
+          "raw": "round-4-1.json",
+          "actions_per_version": 73
+        },
+        {
+          "method": "Codex LLM",
+          "round": 2,
+          "seed": 433,
+          "cases_per_version": 32,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 288,
+          "diagnostic_executions": 72,
+          "local_preparation_seconds": 6.999980541877449e-07,
+          "explore_seconds": 1.7520569000007526,
+          "diagnostic_seconds": 0.43065040000146837,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 15,
+            "total": 16,
+            "missing": [
+              [
+                29,
+                30
+              ]
+            ],
+            "file": "coverage-4-2.json"
+          },
+          "raw": "round-4-2.json",
+          "actions_per_version": 75
+        },
+        {
+          "method": "Codex LLM",
+          "round": 3,
+          "seed": 619,
+          "cases_per_version": 31,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 279,
+          "diagnostic_executions": 68,
+          "local_preparation_seconds": 7.999988156370819e-07,
+          "explore_seconds": 1.8978953000041656,
+          "diagnostic_seconds": 0.46668829999907757,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 16,
+            "total": 16,
+            "missing": [],
+            "file": "coverage-4-3.json"
+          },
+          "raw": "round-4-3.json",
+          "actions_per_version": 74
+        },
+        {
+          "method": "Codex LLM",
+          "round": 4,
+          "seed": 877,
+          "cases_per_version": 30,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 270,
+          "diagnostic_executions": 80,
+          "local_preparation_seconds": 6.999980541877449e-07,
+          "explore_seconds": 1.8961041999973531,
+          "diagnostic_seconds": 0.558900399999402,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 14,
+            "total": 16,
+            "missing": [
+              [
+                29,
+                30
+              ],
+              [
+                53,
+                54
+              ]
+            ],
+            "file": "coverage-4-4.json"
+          },
+          "raw": "round-4-4.json",
+          "actions_per_version": 74
+        },
+        {
+          "method": "Codex LLM",
+          "round": 5,
+          "seed": 1069,
+          "cases_per_version": 31,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 279,
+          "diagnostic_executions": 68,
+          "local_preparation_seconds": 7.00001692166552e-07,
+          "explore_seconds": 1.8785294000008435,
+          "diagnostic_seconds": 0.4347790000065288,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 15,
+            "total": 16,
+            "missing": [
+              [
+                29,
+                30
+              ]
+            ],
+            "file": "coverage-4-5.json"
+          },
+          "raw": "round-4-5.json",
+          "actions_per_version": 74
+        }
+      ]
+    },
+    {
+      "action_cap": 100,
+      "exclude_exact": true,
+      "mean_detection": 100.0,
+      "detection_sd_pp": 0.0,
+      "mean_coverage": 96.25,
+      "stock_defect_hits": 5,
+      "m7_hits": 5,
+      "actions_range": [
+        98,
+        100
+      ],
+      "rounds": [
+        {
+          "method": "Codex LLM",
+          "round": 1,
+          "seed": 271,
+          "cases_per_version": 42,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 378,
+          "diagnostic_executions": 66,
+          "local_preparation_seconds": 7.999988156370819e-07,
+          "explore_seconds": 2.4685320999960823,
+          "diagnostic_seconds": 0.40808370000013383,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 16,
+            "total": 16,
+            "missing": [],
+            "file": "coverage-4-1.json"
+          },
+          "raw": "round-4-1.json",
+          "actions_per_version": 98
+        },
+        {
+          "method": "Codex LLM",
+          "round": 2,
+          "seed": 433,
+          "cases_per_version": 42,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 378,
+          "diagnostic_executions": 72,
+          "local_preparation_seconds": 1.0000003385357559e-06,
+          "explore_seconds": 2.34091489999264,
+          "diagnostic_seconds": 0.4587459000031231,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 15,
+            "total": 16,
+            "missing": [
+              [
+                29,
+                30
+              ]
+            ],
+            "file": "coverage-4-2.json"
+          },
+          "raw": "round-4-2.json",
+          "actions_per_version": 100
+        },
+        {
+          "method": "Codex LLM",
+          "round": 3,
+          "seed": 619,
+          "cases_per_version": 42,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 378,
+          "diagnostic_executions": 68,
+          "local_preparation_seconds": 1.0000003385357559e-06,
+          "explore_seconds": 2.475773300000583,
+          "diagnostic_seconds": 0.4367746999996598,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 16,
+            "total": 16,
+            "missing": [],
+            "file": "coverage-4-3.json"
+          },
+          "raw": "round-4-3.json",
+          "actions_per_version": 100
+        },
+        {
+          "method": "Codex LLM",
+          "round": 4,
+          "seed": 877,
+          "cases_per_version": 42,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 378,
+          "diagnostic_executions": 80,
+          "local_preparation_seconds": 1.1999982234556228e-06,
+          "explore_seconds": 2.419287799999438,
+          "diagnostic_seconds": 0.4859797000026447,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 15,
+            "total": 16,
+            "missing": [
+              [
+                29,
+                30
+              ]
+            ],
+            "file": "coverage-4-4.json"
+          },
+          "raw": "round-4-4.json",
+          "actions_per_version": 99
+        },
+        {
+          "method": "Codex LLM",
+          "round": 5,
+          "seed": 1069,
+          "cases_per_version": 43,
+          "versions": [
+            "base",
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "explorations": 387,
+          "diagnostic_executions": 68,
+          "local_preparation_seconds": 8.999995770864189e-07,
+          "explore_seconds": 2.6214755999972112,
+          "diagnostic_seconds": 0.4349744000064675,
+          "normal_mismatches": 0,
+          "execution_errors": 0,
+          "confirmed": [
+            "M1",
+            "M2",
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M7",
+            "M8"
+          ],
+          "coverage": {
+            "covered": 15,
+            "total": 16,
+            "missing": [
+              [
+                29,
+                30
+              ]
+            ],
+            "file": "coverage-4-5.json"
+          },
+          "raw": "round-4-5.json",
+          "actions_per_version": 100
+        }
+      ]
+    }
+  ]
+}
