@@ -1,0 +1,4163 @@
+{
+  "prompt": "Generate exactly 50 test cases for the shopping-cart specification below.\nUse only the specification in this message. Do not read files, execute tools, or use external sources.\nEach case starts with an empty cart and the initial inventory and contains 1 to 5 steps.\nThe supported operations are set, remove, and checkout. Use only the listed SKU values.\nPropose a diverse set of normal cases, boundary values, invalid quantity inputs, and multi-step state changes.\nReturn only the structured case data. Do not include expected results.\n\nSpecification\n# 購物網站規格 v1\n\n金額使用新臺幣整數。每個案例從初始庫存與空購物車開始，最多五次操作。單件商品庫存與售價固定如下。\n\n| SKU | 售價 | 初始庫存 |\n|---|---:|---:|\n| penny | 1 | 20 |\n| cable | 99 | 12 |\n| case | 100 | 5 |\n| stand | 499 | 3 |\n| hub | 500 | 12 |\n| kit | 1000 | 10 |\n| pro | 1001 | 2 |\n\n- `set(sku, qty)` 將指定商品在購物車中的數量改為 qty。接受 JSON 整數或以十進位數字表示的文字。有效值為 1 到 10 且不可超過當前庫存。庫存於成功結帳時扣除。非法操作回應 `invalid_quantity` 或 `insufficient_stock`，保留原狀態。\n- `remove(sku)` 移除指定商品。商品不存在時等同無變更的成功操作。\n- `checkout(approved)` 在空購物車回應 `empty_cart`。非空購物車且 approved 為 false 時回應 `payment_failed` 並保留購物車及庫存。付款成功時回應 `purchased`、扣庫存並清空購物車。\n- 小計達 1000 元折 100 元。每一步都以當前明細重算。每一步的狀態包括購物車、各商品庫存、小計、折扣、應付金額及操作結果。\n- 測試判定器依序核對每一步，並記錄第一處差異。操作集合只含規格中的 SKU。這個網站使用模擬交易，不會連線付款。\n",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "cases": {
+        "type": "array",
+        "minItems": 50,
+        "maxItems": 50,
+        "items": {
+          "type": "object",
+          "properties": {
+            "steps": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 5,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "set"
+                        ]
+                      },
+                      "sku": {
+                        "type": "string",
+                        "enum": [
+                          "penny",
+                          "cable",
+                          "case",
+                          "stand",
+                          "hub",
+                          "kit",
+                          "pro"
+                        ]
+                      },
+                      "quantity": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string",
+                            "maxLength": 24
+                          },
+                          {
+                            "type": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "sku",
+                      "quantity"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "remove"
+                        ]
+                      },
+                      "sku": {
+                        "type": "string",
+                        "enum": [
+                          "penny",
+                          "cable",
+                          "case",
+                          "stand",
+                          "hub",
+                          "kit",
+                          "pro"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "sku"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "checkout"
+                        ]
+                      },
+                      "approved": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "approved"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "steps"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "cases"
+    ],
+    "additionalProperties": false
+  },
+  "batches": [
+    {
+      "batch": 1,
+      "requested_model": "gpt-6.2-sol",
+      "codex_version": "codex-cli 0.178.0-alpha.5",
+      "reasoning_effort": "low",
+      "completed_utc": "2026-12-16T07:52:32.478022+00:00",
+      "elapsed_seconds": 36.98,
+      "turn_usage": {
+        "input_tokens": 15474,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1658,
+        "reasoning_output_tokens": 0
+      },
+      "session_sha256": "24b2df62d635fbdd6a0cbe9bbdf2a6efdc9f6f650907f9f7dadc0b36af29df47",
+      "prompt_sha256": "2e6fa4cd3555e7d74355b7197674860a561305227b40637e98b5222aeb79f6db",
+      "cases": [
+        {
+          "steps": [
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "checkout",
+              "approved": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "remove",
+              "sku": "penny"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "10"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 5
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 4
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": "6"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 3
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 0
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 11
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": -1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1.5
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 0.5
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": ""
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": " "
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "0"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "11"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "-1"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "+1"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": " 1 "
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "1.0"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "1e1"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "0xA"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "2units"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "1\n2"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "999999999999999999999999"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "000000000000000000000010"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": "0005"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": "1"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            },
+            {
+              "action": "remove",
+              "sku": "penny"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 0
+            },
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": "2x"
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 3
+            },
+            {
+              "action": "remove",
+              "sku": "case"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 3
+            },
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 3
+            },
+            {
+              "action": "remove",
+              "sku": "stand"
+            },
+            {
+              "action": "remove",
+              "sku": "stand"
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "remove",
+              "sku": "case"
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 5
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 10
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": "10"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 5
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "remove",
+              "sku": "hub"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 9007199254740991
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 10
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 9
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "requested_model": "gpt-6.2-sol",
+      "codex_version": "codex-cli 0.178.0-alpha.5",
+      "reasoning_effort": "low",
+      "completed_utc": "2026-12-16T07:52:32.020806+00:00",
+      "elapsed_seconds": 36.523,
+      "turn_usage": {
+        "input_tokens": 15474,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1641,
+        "reasoning_output_tokens": 0
+      },
+      "session_sha256": "bbd4c49b4199cbecb3ab4c4bdbb0aa99119dafd96487d793e22351d2257e33fb",
+      "prompt_sha256": "2e6fa4cd3555e7d74355b7197674860a561305227b40637e98b5222aeb79f6db",
+      "cases": [
+        {
+          "steps": [
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "checkout",
+              "approved": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "remove",
+              "sku": "penny"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 10
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 9
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 9
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            },
+            {
+              "action": "remove",
+              "sku": "penny"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 3
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            },
+            {
+              "action": "remove",
+              "sku": "kit"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "1"
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": "10"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": "5"
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": "3"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 6
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 4
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 3
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 0
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": -1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 11
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 21
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1.5
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 0.5
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": ""
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": " "
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "0"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "11"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "-1"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "+1"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "01"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "1.0"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "1e1"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "0xA"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": " 2 "
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "2abc"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "１２"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "999999999999999999999999"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 0
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 4
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 10
+            },
+            {
+              "action": "remove",
+              "sku": "kit"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 3
+            },
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 10
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 2
+            },
+            {
+              "action": "remove",
+              "sku": "case"
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 2
+            },
+            {
+              "action": "remove",
+              "sku": "stand"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "remove",
+              "sku": "kit"
+            },
+            {
+              "action": "remove",
+              "sku": "kit"
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 5
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": "1"
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 10
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 5
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "requested_model": "gpt-6.2-sol",
+      "codex_version": "codex-cli 0.178.0-alpha.5",
+      "reasoning_effort": "low",
+      "completed_utc": "2026-12-16T07:52:32.699718+00:00",
+      "elapsed_seconds": 37.201,
+      "turn_usage": {
+        "input_tokens": 15474,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1678,
+        "reasoning_output_tokens": 0
+      },
+      "session_sha256": "638aac5710e6d8e93c1640f20888851d474eb77b680fbd39539ac5e645dfbd28",
+      "prompt_sha256": "2e6fa4cd3555e7d74355b7197674860a561305227b40637e98b5222aeb79f6db",
+      "cases": [
+        {
+          "steps": [
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "checkout",
+              "approved": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "remove",
+              "sku": "hub"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "3"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 5
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": "3"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": "10"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 0
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": -1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 11
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1.5
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": ""
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": " "
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": "two"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": "1.5"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": "1e1"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "0xA"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": "100000000000000000000000"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "0"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "11"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 6
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": "4"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 3
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "01"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": " 1 "
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "+1"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "1a"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1
+            },
+            {
+              "action": "remove",
+              "sku": "kit"
+            },
+            {
+              "action": "remove",
+              "sku": "kit"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 5
+            },
+            {
+              "action": "remove",
+              "sku": "case"
+            },
+            {
+              "action": "remove",
+              "sku": "pro"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "remove",
+              "sku": "kit"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 0
+            },
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 11
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 3
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 4
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 3
+            },
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "2"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 4
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 5
+            },
+            {
+              "action": "remove",
+              "sku": "case"
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 5
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": "2"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 9
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 10
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 9
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "remove",
+              "sku": "penny"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": false
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": "2"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "requested_model": "gpt-6.2-sol",
+      "codex_version": "codex-cli 0.178.0-alpha.5",
+      "reasoning_effort": "low",
+      "completed_utc": "2026-12-16T07:53:10.464814+00:00",
+      "elapsed_seconds": 38.441,
+      "turn_usage": {
+        "input_tokens": 15474,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1774,
+        "reasoning_output_tokens": 0
+      },
+      "session_sha256": "f221df3bfc0c87cace4c0912a85eb710f7c97d15cc25144e72830e49e0d4bd4c",
+      "prompt_sha256": "2e6fa4cd3555e7d74355b7197674860a561305227b40637e98b5222aeb79f6db",
+      "cases": [
+        {
+          "steps": [
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "checkout",
+              "approved": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "remove",
+              "sku": "penny"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 11
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 0
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": -1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 1.5
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": ""
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": "abc"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "1.0"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "1e1"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": "0x2"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": " 2 "
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": "+2"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": "-1"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": "0"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "11"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "999999999999999999999999"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": "05"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": "10"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": "1"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": "2"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 4
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 6
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 5
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 3
+            },
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": "2"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            },
+            {
+              "action": "remove",
+              "sku": "penny"
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 10
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "10"
+            },
+            {
+              "action": "remove",
+              "sku": "penny"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 5
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "remove",
+              "sku": "stand"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 3
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 0
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": "two"
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": false
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "remove",
+              "sku": "kit"
+            },
+            {
+              "action": "remove",
+              "sku": "kit"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "remove",
+              "sku": "cable"
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 3
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 3
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "2.5"
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "1_0"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": "２"
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": "2\n"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1000000000
+            },
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": -0.5
+            },
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 8
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "remove",
+              "sku": "penny"
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 10
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 10
+            },
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 10
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "requested_model": "gpt-6.2-sol",
+      "codex_version": "codex-cli 0.178.0-alpha.5",
+      "reasoning_effort": "low",
+      "completed_utc": "2026-12-16T07:53:11.269761+00:00",
+      "elapsed_seconds": 38.789,
+      "turn_usage": {
+        "input_tokens": 15474,
+        "cached_input_tokens": 14208,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1770,
+        "reasoning_output_tokens": 0
+      },
+      "session_sha256": "3891083a5308c98c37bceb981eb309f6c47341a4d7c7d744034e847f4de1d771",
+      "prompt_sha256": "2e6fa4cd3555e7d74355b7197674860a561305227b40637e98b5222aeb79f6db",
+      "cases": [
+        {
+          "steps": [
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "checkout",
+              "approved": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "remove",
+              "sku": "penny"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "10"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": "5"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": "1"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 2
+            },
+            {
+              "action": "remove",
+              "sku": "penny"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 3
+            },
+            {
+              "action": "remove",
+              "sku": "hub"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 10
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 9
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "remove",
+              "sku": "kit"
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 5
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 3
+            },
+            {
+              "action": "remove",
+              "sku": "cable"
+            },
+            {
+              "action": "remove",
+              "sku": "case"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 2
+            },
+            {
+              "action": "remove",
+              "sku": "cable"
+            },
+            {
+              "action": "remove",
+              "sku": "cable"
+            },
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 3
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 3
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 10
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 1
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 9
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 2
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 0
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 11
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": -1
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": 1.5
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": 1000000000
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": true
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": false
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": ""
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": " "
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "0"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "11"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": "-1"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": "1.0"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "1e1"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "penny",
+              "quantity": "0xA"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": "2units"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": "0002"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "+2"
+            },
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": " 2 "
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 6
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": 5
+            },
+            {
+              "action": "set",
+              "sku": "case",
+              "quantity": "6"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "stand",
+              "quantity": 4
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 3
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "pro",
+              "quantity": 11
+            },
+            {
+              "action": "set",
+              "sku": "hub",
+              "quantity": 2
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": 1
+            },
+            {
+              "action": "set",
+              "sku": "cable",
+              "quantity": "999999999999999999999999"
+            },
+            {
+              "action": "set",
+              "sku": "kit",
+              "quantity": "ten"
+            },
+            {
+              "action": "checkout",
+              "approved": true
+            },
+            {
+              "action": "checkout",
+              "approved": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

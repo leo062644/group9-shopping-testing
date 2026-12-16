@@ -1,6 +1,6 @@
 # 購物網站測試策略比較
 
-Group 9 的期末專題。使用 Playwright 重播購物車案例，以同一套判定器比較 BVA／ECP、Random、Hypothesis PBT 與一批由 Codex 產生的案例。
+Group 9 的期末專題（Category 4: Testing Framework or Tool Development）。使用 Playwright 重播購物車案例，以同一套獨立判定器比較 BVA／ECP、Random、Hypothesis PBT 與 Codex／GPT-6.2 Sol 生成案例，並將逐步比對方法套用於公開 JavaScript 函式庫 `cart-localstorage`（1.1.3 vs 1.1.4）進行外部回歸驗證。
 
 ## 安裝與測試
 
@@ -41,6 +41,35 @@ python sensitivity.py . artifacts/sensitivity-replay
 
 已保存的補跑包含 36 批、9,711 次探索與 302 次確認執行。可用新版輸出目錄的 `summary.csv` 對照[已保存的結果](artifacts/sensitivity/summary.csv)，檢查各批的案例數、操作數、命中缺陷及正常版分支覆蓋。
 
+## 重跑外部驗證（cart-localstorage）
+
+使用共用 Playwright 與 `oracle.py` 逐步比對函式，針對公開 npm 發行版 `cart-localstorage` 1.1.3（缺陷版）與 1.1.4（修正版，上游修正 `1141482`）執行八個回歸案例。每次執行請指定新的輸出檔名。
+
+```sh
+python cart_localstorage_replay.py . cart-comparison.json
+python cart_localstorage_replay.py . cart-old.json --release 1.1.3
+python cart_localstorage_replay.py . cart-fixed.json --release 1.1.4
+```
+
+單獨查核 1.1.3 會回傳結束碼 `1`（通過 4/8），1.1.4 回傳結束碼 `0`（通過 8/8）。已保存的驗證結果見 [`artifacts/external/cart_localstorage_results.json`](artifacts/external/cart_localstorage_results.json)。
+
+## 重跑模型獨立批次驗證與案例順序分析
+
+針對 1,000 次案例順序重排試算，以及五個獨立 Codex 工作階段以 GPT-6.2 Sol（`reasoning_effort="low"`）依 `SPEC.md` 生成的 5×50 案例批次進行完整重跑與操作預算敏感度重跑（上限 25／50／75／100 操作）。
+
+```sh
+python evaluation_replay.py . artifacts/evaluation/evaluation_inputs.json evaluation-replay
+python evaluation_replay.py . artifacts/evaluation/evaluation_inputs.json evaluation-caps --model-action-caps
+```
+
+若要使用已登入的 Codex CLI 依同條件重新生成五批新案例：
+
+```sh
+python generate_batches.py SPEC.md new-generation --model gpt-6.2-sol
+```
+
+已保存的輸入、完整批次結果與操作預算結果見 [`artifacts/evaluation/`](artifacts/evaluation/)。
+
 ## 實驗資料
 
 | 位置 | 內容 |
@@ -55,8 +84,12 @@ python sensitivity.py . artifacts/sensitivity-replay
 | `artifacts/formal/leaderboard.html` | 可用瀏覽器開啟的互動排行榜 |
 | [`sensitivity.py`](sensitivity.py) | 補充實驗重跑程式 |
 | [`artifacts/sensitivity/`](artifacts/sensitivity/) | 補充實驗的逐批 CSV、JSON、分支覆蓋與重現證據 |
+| [`cart_localstorage_replay.py`](cart_localstorage_replay.py) | `cart-localstorage` 1.1.3／1.1.4 外部回歸重跑程式 |
+| [`artifacts/external/cart_localstorage_results.json`](artifacts/external/cart_localstorage_results.json) | 外部驗證八個案例逐步輸出與套件雜湊 |
+| [`evaluation_replay.py`](evaluation_replay.py)、[`generate_batches.py`](generate_batches.py) | 順序敏感度分析與五批獨立模型案例生成／重跑程式 |
+| [`artifacts/evaluation/`](artifacts/evaluation/) | 五批模型原始輸入、完整批次結果與操作預算敏感度結果 |
 
-BVA／ECP、Random、PBT 各五輪，Codex 為單批探索。每輪對九個版本各執行 50 個案例。命中率以八個預植缺陷為分母，分支覆蓋從正常版的 `shop.py` 量測。
+正式基準實驗為 BVA／ECP、Random、PBT 各五輪，Codex 為單批探索；另有五批獨立 GPT-6.2 Sol 驗證批次（各 50 案例，完整批次平均偵測率 100%，限 50 操作時為 75%）。每輪對九個版本各執行 50 個案例。命中率以八個預植缺陷為分母，分支覆蓋從正常版的 `shop.py` 量測。
 
 ## 重播 M8 庫存案例
 
